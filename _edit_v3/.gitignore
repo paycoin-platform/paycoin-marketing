@@ -8,3 +8,5 @@ mix.wav
 p2-*.log*
 *.png
 !gen/*.png
+video_fx.mp4
+!page/*.jpg
