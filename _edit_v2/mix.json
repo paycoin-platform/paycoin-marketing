@@ -1,0 +1,9 @@
+{"music":{"file":"sfx/music.wav","volume":0.24},
+ "sfx":[
+  ["tick.wav",4.70,0.35],["tick.wav",4.92,0.3],["tick.wav",5.10,0.35],["tick.wav",5.31,0.3],["tick.wav",5.55,0.35],["tick.wav",5.74,0.3],["tick.wav",5.98,0.3],
+  ["notif.wav",6.9,0.45],["swell.wav",7.57,0.5],["impact.wav",8.77,0.75],
+  ["swish.wav",11.45,0.4],["swish.wav",14.05,0.4],["swish.wav",17.15,0.5],
+  ["swish.wav",23.45,0.4],["swish.wav",24.25,0.45],["swish.wav",26.55,0.45],["bloop.wav",27.85,0.5],
+  ["shimmer.wav",30.3,0.4],["swell.wav",34.18,0.35],["shimmer.wav",35.38,0.45],
+  ["impact.wav",38.2,0.6],["pling.wav",41.2,0.4],["pling.wav",44.26,0.35]
+ ]}
