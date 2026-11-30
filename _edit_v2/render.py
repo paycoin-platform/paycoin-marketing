@@ -93,6 +93,26 @@ def cap_y(ts):
     for s,e,y in P['caption_y']:
         if s<=ts<e: return y
     return 0.72
+# ---------- ingredient icons ----------
+EMO=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109)
+def icon_sprite(emoji,label,col,charcoal,ban):
+    k=('icon',label)
+    if k in cache: return cache[k]
+    e=Image.new('RGBA',(136,128),(0,0,0,0)); ImageDraw.Draw(e).text((0,0),emoji,font=EMO,embedded_color=True)
+    e=e.crop(e.getbbox()).resize((118,int(118*e.height/e.width)) if e.width>=e.height else (int(118*e.width/e.height),118),Image.LANCZOS)
+    if charcoal:   # tint rock to charcoal black
+        g=e.convert('LA'); r=g.getchannel('L').point(lambda v:int(v*0.35)); e=Image.merge('RGBA',(r,r,r,e.getchannel('A')))
+    D=200; W2=300; im=Image.new('RGBA',(W2,D+110),(0,0,0,0)); cx=W2//2
+    sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).ellipse((cx-D//2,14,cx+D//2,14+D),fill=(0,0,0,120)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d=ImageDraw.Draw(im); C=BLUE if col=='blue' else BURG
+    d.ellipse((cx-D//2,4,cx+D//2,4+D),fill=(255,255,255,245),outline=C+(255,),width=8)
+    im.alpha_composite(e,(cx-e.width//2,4+D//2-e.height//2))
+    f=ImageFont.truetype(FX,38); b=f.getbbox(label); tw=b[2]-b[0]; pw=tw+40
+    d.rounded_rectangle((cx-pw//2,D-6,cx+pw//2,D+52),radius=29,fill=C)
+    d.text((cx-(b[0]+b[2])/2,D+23-(b[1]+b[3])/2),label,font=f,fill=WHITE)
+    cache[k]=(im,4+D//2,D); return cache[k]
+def back(x):
+    x=min(1,max(0,x)); c=1.8; return 1+(c+1)*(x-1)**3+c*(x-1)**2
 # ---------- layout (RTL with LTR runs) ----------
 MAXW=940; GAP=6
 def layout(g):
@@ -120,11 +140,26 @@ while True:
     if len(raw)<W*H*3: break
     ts=T0+fi/FPS; fi+=1
     im=Image.frombuffer('RGB',(W,H),raw)
+    hf=P.get('hflip')
+    if hf and hf[0]<=ts<hf[1]: im=im.transpose(Image.FLIP_LEFT_RIGHT)
     z,cx,cy=zoom_at(ts)
     if z>1.001:
         cw,ch=W/z,H/z; x0=min(max(cx*W-cw/2,0),W-cw); y0=min(max(cy*H-ch/2,0),H-ch)
         im=im.resize((W,H),Image.BICUBIC,box=(x0,y0,x0+cw,y0+ch))
     im=im.convert('RGBA')
+    for s,e,emo,lab,x,y,col,charc,ban in P.get('icons',[]):
+        if s<=ts<e:
+            sp,cyc,D=icon_sprite(emo,lab,col,charc,ban)
+            sc=back((ts-s)/0.35)*(1-ease((ts-(e-0.2))/0.2) if ts>e-0.2 else 1)
+            if sc>0.02:
+                bob=6*math.sin((ts-s)*3.2)
+                s2=sp.resize((max(1,int(sp.width*sc)),max(1,int(sp.height*sc))),Image.BICUBIC)
+                if ban and ts>s+0.45:   # burgundy ban slash drawn in
+                    s2=s2.copy(); dd=ImageDraw.Draw(s2); p=ease((ts-s-0.45)/0.25); r=D/2*sc*0.95; c0=(s2.width/2,cyc*sc)
+                    dd.ellipse((c0[0]-r,c0[1]-r,c0[0]+r,c0[1]+r),outline=(200,30,60,255),width=max(1,int(12*sc)))
+                    a=(c0[0]-r*0.7,c0[1]-r*0.7); bpt=(a[0]+(1.4*r)*p,a[1]+(1.4*r)*p)
+                    dd.line((a,bpt),fill=(200,30,60,255),width=max(1,int(12*sc)))
+                im.alpha_composite(s2,(int(x*W-s2.width/2),int(y*H-cyc*sc+bob)))
     for f in P['flashes']:
         if f-0.04<=ts<f+0.3:
             a=int(200*(1-ease((ts-f+0.04)/0.34))); im.alpha_composite(Image.new('RGBA',(W,H),(255,250,245,a)))
