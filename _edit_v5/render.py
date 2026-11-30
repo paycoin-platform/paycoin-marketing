@@ -178,8 +178,8 @@ while True:
     if s<=ts<e:
         sp=offer_sprite(); p=back((ts-s)/0.4); pulse=1+0.03*math.sin((ts-s)*6)
         sc=max(0.01,p*pulse); s2=sp.rotate(4,resample=Image.BICUBIC,expand=True); s2=s2.resize((max(1,int(s2.width*sc)),max(1,int(s2.height*sc))),Image.BICUBIC)
-        x=int(40+(1-ease((ts-s)/0.4))*-200)
-        im.alpha_composite(s2,(x,int(0.47*H-s2.height/2)))
+        dy=int((1-ease((ts-s)/0.4))*-160)
+        im.alpha_composite(s2,(int(W/2-s2.width/2),int(0.125*H-s2.height/2)+dy))
     # captions
     for gi,g in enumerate(groups):
         gs,ge=g[0]['gs'],g[0]['ge']
