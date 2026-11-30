@@ -1,0 +1,8 @@
+*.mov
+*.trf
+p2-*.log*
+sheet.png
+slit.png
+hslit.png
+o?.png
+t?.png
