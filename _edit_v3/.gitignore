@@ -1,0 +1,10 @@
+*.mov
+*.trf
+seg_*.mp4
+video_all.mp4
+intro.mp4
+voice16k.wav
+mix.wav
+p2-*.log*
+*.png
+!gen/*.png
