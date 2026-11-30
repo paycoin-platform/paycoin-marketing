@@ -113,7 +113,7 @@ def seal_sprite(rot):
     for txt,f,dy in (('100%',f1,-24),('PURE',f2,36)):
         b=f.getbbox(txt); d.text((c[0]-(b[0]+b[2])/2,c[1]+dy-(b[1]+b[3])/2),txt,font=f,fill=BURG)
     return im
-page=Image.open('page/page2.jpg').convert('RGB').crop((0,168,739,1250))
+page=Image.open('page/page3.jpg').convert('RGB').crop((0,168,739,1250))
 def screen_sprite():
     if 'scr' in cache: return cache['scr']
     hgt=640; sc=hgt/page.height; img=page.resize((int(page.width*sc),hgt),Image.LANCZOS)
@@ -188,7 +188,7 @@ while True:
         px,py=int(x*W-sp.width/2),int(y*H-sp.height/2)+dy; im.alpha_composite(fade(sp,min(1,(ts-s)/0.15)*(1-pout)),(px,py))
         tp=P['tap']
         if tp<=ts<tp+0.7:
-            q=(ts-tp)/0.7; r=20+70*ease(q); ccx,ccy=px+sp.width*0.52,py+sp.height*0.16
+            q=(ts-tp)/0.7; r=20+70*ease(q); ccx,ccy=px+sp.width*0.50,py+30+10+(1187-168)/1082*(sp.height-80)
             dd=ImageDraw.Draw(ov); dd.ellipse((ccx-r,ccy-r,ccx+r,ccy+r),outline=(255,255,255,int(255*(1-q))),width=8)
             dd.ellipse((ccx-22,ccy-22,ccx+22,ccy+22),fill=(255,255,255,int(200*(1-q))))
     # HAPPY FRIDAY celebration
