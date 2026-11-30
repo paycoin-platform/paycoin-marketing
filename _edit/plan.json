@@ -1,0 +1,33 @@
+{
+ "trim_start": 0.9,
+ "segments": [
+  [1.10, 4.74, "Fech ta3mel alesh | t7eb *tehlek* *fomek* | w *asnanek* | b *khalta* kima hethi ?"],
+  [5.34, 7.94, "Ken t7eb *dhe7ka* | *mezyena* alik | bel *pack* hethia"],
+  [7.94, 14.54, "Fih *dentifrice* | w *charbon* *actif* | extrait w *citron* | w *menthe* w *calcium* | c'est une alternative | plus *douce*"],
+  [14.54, 17.36, "Mafihech l'effet | eli *ya7ra9* | w *très* *doux* al snen"],
+  [17.36, 21.48, "W zid m3aha | l'*brosse* *électrique* | eli tekhdemlek 7araka | b tari9a *mnathma* | w *a9wa*"],
+  [21.48, 25.34, "Hiya eli todkhol | fel *blayes* *es3iba* | w tna7i *le7rochia* | eli f snin"],
+  [25.34, 29.60, "W bech nkamlou | etanthif mte3na | nesta3mlou el | *bain* *de* *bouche* | eli yna7i | les *bactéries*"],
+  [29.60, 32.96, "W yhadi *leltihebet* | w ya3tik *fraîcheur* | b ri7et *na3ne3*"],
+  [32.96, 35.28, "Fomek yab9a | *nhar* *kemel* | ri7to *bnina* | w *fraîche*"],
+  [35.28, 38.66, "*3* *hajet* | testa3melhom | w ybadlolek | el *routine* mte3ek"]
+ ],
+ "zooms": [
+  [2.6, 5.4, 1.0, 1.12, 0.5, 0.62, "ease"],
+  [7.94, 12.7, 1.12, 1.30, 0.5, 0.38, "ease"],
+  [15.6, 17.6, 1.22, 1.22, 0.5, 0.40, "punch"],
+  [17.6, 22.4, 1.0, 1.28, 0.6, 0.30, "ease"],
+  [27.65, 30.0, 1.18, 1.32, 0.62, 0.42, "punch"],
+  [31.73, 34.93, 1.12, 1.30, 0.45, 0.55, "ease"],
+  [34.93, 38.874, 1.0, 1.18, 0.5, 0.62, "ease"]
+ ],
+ "cuts": [5.4, 12.7, 14.77, 17.6, 22.4, 25.9, 27.65, 30.0, 31.73, 34.93],
+ "chips": [
+  [1.15, 4.9, "ATTENTION !", "#FF3B4A", "#FFFFFF"],
+  [7.94, 17.3, "01  DENTIFRICE", "#1F4FD8", "#FFFFFF"],
+  [17.4, 25.3, "02  BROSSE ÉLECTRIQUE", "#1F4FD8", "#FFFFFF"],
+  [25.4, 32.9, "03  BAIN DE BOUCHE", "#1F4FD8", "#FFFFFF"],
+  [35.3, 38.874, "LE PACK HERBIOTY", "#7CF2C9", "#0B1E4A"]
+ ],
+ "caption_y": [[0, 34.93, 0.70], [34.93, 99, 0.27]]
+}

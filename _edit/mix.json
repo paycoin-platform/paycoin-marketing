@@ -1,0 +1,8 @@
+{"music":{"file":"sfx/music.wav","volume":0.22},
+ "sfx":[
+  ["pop.wav",0.25,0.55],
+  ["whoosh.wav",4.28,0.6],["pop.wav",7.04,0.5],["whoosh.wav",11.6,0.35],["whoosh.wav",13.65,0.45],
+  ["whoosh.wav",16.48,0.6],["pop.wav",16.6,0.45],["whoosh.wav",21.28,0.5],["whoosh.wav",24.78,0.55],["pop.wav",24.6,0.45],
+  ["whoosh.wav",26.53,0.35],["whoosh.wav",28.88,0.45],["ding.wav",29.45,0.35],["whoosh.wav",30.61,0.35],
+  ["riser.wav",32.53,0.45],["hit.wav",34.03,0.8],["pop.wav",34.4,0.5]
+ ]}
