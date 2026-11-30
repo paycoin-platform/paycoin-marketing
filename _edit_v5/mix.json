@@ -1,0 +1,7 @@
+{"music":{"file":"sfx/music.wav","volume":0.22},
+ "sfx":[
+  ["error.wav",5.10,0.4],["zip.wav",5.38,0.45],["zip.wav",8.05,0.45],["zip.wav",11.25,0.45],
+  ["error.wav",15.08,0.4],["zip.wav",15.95,0.45],["air.wav",19.75,0.35],["zip.wav",20.55,0.45],["zip.wav",23.35,0.45],
+  ["air.wav",26.55,0.35],["error.wav",30.42,0.4],["thump.wav",33.62,0.6],["zip.wav",35.15,0.45],["ticktock.wav",35.45,0.3],
+  ["air.wav",39.15,0.35],["zip.wav",44.35,0.45],["zip.wav",48.4,0.45],["chime.wav",50.4,0.45]
+ ]}

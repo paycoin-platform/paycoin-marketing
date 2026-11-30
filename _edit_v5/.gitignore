@@ -1,0 +1,9 @@
+*.mov
+video_fx.mp4
+voice16k.wav
+mix.wav
+t?.wav
+p2-*.log*
+*.png
+sfx/music.wav
+words_full.json
