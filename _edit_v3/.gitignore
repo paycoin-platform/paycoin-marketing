@@ -10,3 +10,5 @@ p2-*.log*
 !gen/*.png
 video_fx.mp4
 !page/*.jpg
+new/*.wav
+new/*.png
