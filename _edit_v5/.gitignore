@@ -7,3 +7,5 @@ p2-*.log*
 *.png
 sfx/music.wav
 words_full.json
+video_end.mp4
+mix_end.wav
