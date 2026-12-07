@@ -1,7 +1,7 @@
 # Reference breakdown: "Introducing Finqube" (Pinterest pin 1132373900083525385)
 
 Source: https://www.pinterest.com/pin/1132373900083525385/ (720x1280, 60 fps, 45.35 s, 2721 frames).
-Measured with `tools/motion-analyzer/analyze.py`; raw data in `report.md` / `analysis.json`, images in `sheets/` (every 6th frame), `cuts/` (every frame around each cut), `text/` (every 2nd frame of each headline entrance), `shots/`, `curves.png`.
+Measured with `.claude/skills/analyse-video-motion/scripts/analyze.py`; raw data in `report.md` / `analysis.json`, images in `sheets/` (every 6th frame), `cuts/` (every frame around each cut), `text/` (every 2nd frame of each headline entrance), `shots/`, `curves.png`.
 
 ## 1. Format and rhythm
 - Voice-over (English, one speaker) + music bed, mix at about −18.7 LUFS. No talking head, no captions box: **the voice IS the text**: each spoken word appears on screen at the moment it is said (kinetic typography), 0–0.1 s after the word starts.

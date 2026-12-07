@@ -1,10 +1,10 @@
-# motion-analyzer
+# analyse-video-motion: script reference
 
 Breaks a reference motion-graphics video down frame by frame so it can be rebuilt identically in Remotion.
 
 ```bash
 pip install opencv-python-headless rapidocr-onnxruntime faster-whisper numpy pillow
-python tools/motion-analyzer/analyze.py ref.mp4 --out work/ref-analysis
+python .claude/skills/analyse-video-motion/scripts/analyze.py ref.mp4 --out work/ref-analysis
 ```
 
 Options: `--sheet-step N` (frames between contact-sheet tiles; default fps/10, use 1 for every frame), `--ocr-step 0.25` (seconds between OCR samples), `--no-ocr`, `--no-transcript`, `--width 360` (analysis width).
