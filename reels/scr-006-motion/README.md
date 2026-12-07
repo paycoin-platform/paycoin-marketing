@@ -14,3 +14,10 @@ npx remotion studio
 npx remotion render Reel out/reel.mp4 --codec=h264 --crf=18
 npx remotion render Reel out/reel_nomusic.mp4 --codec=h264 --crf=18 --props='{"music":false}'
 ```
+
+## V2 (composition `ReelV2`, `src/v2/`)
+Same voice, rebuilt in the style analysed in `references/motion/finqube-pin-1132373900083525385/STYLE.md`: kinetic words (no caption box), whip-pan cuts alternating dark (app login theme: charcoal + orange glow) and light (warm white + orange/gold blobs), highlight box with typed word swap, gold doodle, chaos pile → scribble → PayCoin logo spin, team orbit, feature carousel with real app clips (`public/app/*.mp4` cut from `guide-videos/v2-reels-9x16`), 3D scatter, dashboard chips, status ticker + cursor + check ring, end card.
+
+```bash
+npx remotion render ReelV2 out/reel_v2.mp4 --codec=h264 --crf=18
+```
