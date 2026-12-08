@@ -511,7 +511,9 @@ export const Video2: React.FC = () => (
     <S2 /><S1 /><S3 /><S4 /><S5 /><S6 /><S7 /><S8 /><S10 />
     <Caption />
     <Audio src={staticFile('voice.wav')} />
-    <Audio src={staticFile('ref_bed.wav')} volume={(f) => interpolate(f, [0, DURATION * FPS], [0.8, 0.8], clamp)} />
+    {/* the reference's own sound, rebuilt: its music (Demucs 'other' stem, clear part looped) + its SFX cut one by one and placed on our moves */}
+    <Audio src={staticFile('ref_music.wav')} volume={(f) => interpolate(f, [0, 10, DURATION * FPS], [0, 1.4, 1.4], clamp)} />
+    <Audio src={staticFile('ref_sfx.wav')} volume={0.75} />
   </AbsoluteFill>
 );
 void Bubble; void Clock;

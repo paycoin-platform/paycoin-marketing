@@ -12,9 +12,7 @@ Captions: `CAPS` in `src/Video.tsx` (check "فوق الربعين" and "18 statu
 
 ## V2 (`SCR009V2`, `src/Video2.tsx`)
 The pin rebuilt move by move on the reference's own timeline (scene times = reference times), PayCoin colours.
-Sound = the reference's music + SFX: its voice removed with Demucs (`htdemucs`, two-stems) → `public/ref_bed.wav` (not committed: third-party audio). To rebuild it:
-```bash
-python3 -m demucs --two-stems=vocals -n htdemucs -o stems ref.wav   # ref.wav = audio of the pin video
-ffmpeg -i stems/htdemucs/ref/no_vocals.wav -t 25.75 -af "acompressor=threshold=-24dB:ratio=3:attack=10:release=150,loudnorm=I=-20:TP=-3:LRA=9,afade=t=out:st=25.0:d=0.75" -ar 48000 public/ref_bed.wav
-npx remotion render SCR009V2 out/scr009_v2.mp4 --codec=h264 --crf=18
-```
+Sound = the reference's own music + SFX, rebuilt (not committed: third-party audio):
+- Demucs `htdemucs_ft` (4 stems) on the pin audio.
+- Music: the `other` stem from 12.8 s to 26.0 s (the part where the music is clearly audible) looped with 1 s crossfades → `public/ref_music.wav` (−26 LUFS, played at ×1.4). In the reference, the music is almost silent under the voice for the first 12 s, so the full bed had gaps.
+- SFX: each transition hit cut from drums+bass+other (0.25, 2.7, 5.05, 7.5, 8.6, 11.05, 12.05, 16.15, 24.15, 26.0 s) and placed on the same moves; some are reused for our extra moves (15.0, 20.2, 21.95, 22.55, 1.68 s) → `public/ref_sfx.wav`.
