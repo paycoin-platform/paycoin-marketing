@@ -56,6 +56,9 @@ def font(size):
     return ImageFont.load_default()
 
 def hexc(rgb):
+    rgb = np.asarray(rgb, dtype=float).reshape(-1)
+    if rgb.size != 3 or not np.all(np.isfinite(rgb)):
+        return None
     return '#%02X%02X%02X' % tuple(int(x) for x in rgb)
 
 def palette(img, k=5):
@@ -221,7 +224,7 @@ def ocr_pass(path, info, step_s, outdir):
             crop = rgb[int(y0):int(y1), int(x0):int(x1)].reshape(-1, 3)
             if len(crop):
                 lum = crop.mean(1)
-                ink = crop[lum < np.percentile(lum, 25)] if np.median(lum) > 128 else crop[lum > np.percentile(lum, 75)]
+                ink = crop[lum <= np.percentile(lum, 25)] if np.median(lum) > 128 else crop[lum >= np.percentile(lum, 75)]
                 bg = crop[lum >= np.percentile(lum, 50)] if np.median(lum) > 128 else crop[lum <= np.percentile(lum, 50)]
             items.append({'text': text.strip(), 'box': [round(x0 / W, 3), round(y0 / H, 3), round(x1 / W, 3), round(y1 / H, 3)],
                           'height_px': int(y1 - y0), 'color': hexc(np.median(ink, 0)) if len(crop) else None,
