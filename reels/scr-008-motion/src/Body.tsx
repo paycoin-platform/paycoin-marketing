@@ -316,24 +316,19 @@ const S4: React.FC<{t: number}> = ({t}) => {
       <AbsoluteFill style={{background: `radial-gradient(circle at 50% 55%, ${K.navyMid} 0%, ${K.navy} 55%, ${K.navy0} 100%)`}} />
       <Grid />
       <AbsoluteFill style={{background: `radial-gradient(circle at 50% 60%, rgba(255,94,0,0.28), rgba(255,94,0,0) 50%)`}} />
-      <div style={{position: 'absolute', top: 175, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: 1 - outP}}>
-        <Rise t={t} at={T.two + 0.3}>
-          <Kicker text="Deux façons" color={K.orange2} />
-        </Rise>
-      </div>
-      <div style={{position: 'absolute', left: px, top: 990, transform: `translate(-50%,-50%) perspective(1600px) rotateY(${spin}deg) scale(${1 - outP * 0.3})`, filter: `blur(${blur}px)`, opacity: 1 - outP}}>
-        <Phone w={470} screen916>
+      <div style={{position: 'absolute', left: px, top: 900, transform: `translate(-50%,-50%) perspective(1600px) rotateY(${spin}deg) scale(${1 - outP * 0.3})`, filter: `blur(${blur}px)`, opacity: 1 - outP}}>
+        <Phone w={640} screen916>
           <Sequence from={Math.round((T.two - 0.1) * FPS)} layout="none">
             <OffthreadVideo src={staticFile('app/confirm.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
           </Sequence>
         </Phone>
       </div>
       <div style={{opacity: 1 - outP}}>
-        <Bar t={t} at={T.two + 0.3} icon="user" title="وحدك من الآب" sub="Toi, depuis l’app" x={540} y={420} from={[540, 760]} />
+        <Bar t={t} at={T.two + 0.3} icon="user" title="وحدك من الآب" sub="Toi, depuis l’app" x={540} y={250} from={[540, 600]} />
         {t > T.two + 1.45 && (
-          <div style={{position: 'absolute', left: 155, top: 990, transform: `translate(-50%,-50%) scale(${spr(t, T.two + 1.45, 12, 160)})`, width: 120, height: 120, borderRadius: 120, background: K.cream, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 30px rgba(0,0,0,0.35)', fontFamily: F.ar, fontWeight: 800, fontSize: 52, color: K.orange}}>ولا</div>
+          <div style={{position: 'absolute', left: 115, top: 900, transform: `translate(-50%,-50%) scale(${spr(t, T.two + 1.45, 12, 160)})`, width: 120, height: 120, borderRadius: 120, background: K.cream, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 30px rgba(0,0,0,0.35)', fontFamily: F.ar, fontWeight: 800, fontSize: 52, color: K.orange}}>ولا</div>
         )}
-        <Bar t={t} at={T.two + 1.65} icon="users" title="نكمّلو معاك احنا" sub="Avec l’équipe PayCoin" x={540} y={1500} from={[540, 1200]} />
+        <Bar t={t} at={T.two + 1.65} icon="users" title="نكمّلو معاك احنا" sub="Avec l’équipe PayCoin" x={540} y={1530} from={[540, 1250]} />
       </div>
     </AbsoluteFill>
   );
