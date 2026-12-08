@@ -50,13 +50,14 @@ const Rise: React.FC<{t: number; at: number; children: React.ReactNode; dur?: nu
   );
 };
 
-const Phone: React.FC<{w?: number; children?: React.ReactNode; glow?: boolean}> = ({w = 470, children, glow}) => {
-  const h = w * 2.05;
+const Phone: React.FC<{w?: number; children?: React.ReactNode; glow?: boolean; screen916?: boolean}> = ({w = 470, children, glow, screen916}) => {
+  // screen916: the screen is exactly 9:16 so an app recording shows whole, nothing cropped
+  const h = screen916 ? w * 0.94 * (16 / 9) + w * 0.06 : w * 2.05;
   return (
     <div style={{position: 'relative', width: w, height: h, borderRadius: w * 0.16, background: '#0A0B10', padding: w * 0.03, boxSizing: 'border-box', boxShadow: `0 40px 90px rgba(0,0,0,0.45)${glow ? `, 0 0 120px ${K.orange}55` : ''}`, border: '2px solid #2A2D38'}}>
-      <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: w * 0.13, overflow: 'hidden', background: K.navy}}>
+      <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: screen916 ? w * 0.07 : w * 0.13, overflow: 'hidden', background: K.navy}}>
         {children}
-        <div style={{position: 'absolute', left: '50%', top: w * 0.035, width: w * 0.3, height: w * 0.075, borderRadius: w, background: '#000', transform: 'translateX(-50%)'}} />
+        {!screen916 && <div style={{position: 'absolute', left: '50%', top: w * 0.035, width: w * 0.3, height: w * 0.075, borderRadius: w, background: '#000', transform: 'translateX(-50%)'}} />}
       </div>
     </div>
   );
@@ -305,7 +306,7 @@ const Bar: React.FC<{t: number; at: number; icon: IconName; title: string; sub: 
 const S4: React.FC<{t: number}> = ({t}) => {
   if (t < T.two - 0.1 || t > T.cta + 0.4) return null;
   const inP = r(t, T.two - 0.05, T.two + 0.55, IO); // whip-turn in
-  const spin = lerp(-70, -14, inP);
+  const spin = lerp(-70, 0, inP);
   const px = lerp(1500, 540, inP);
   const blur = (1 - inP) * 14;
   const outP = r(t, T.cta - 0.25, T.cta + 0.1, Easing.in(Easing.cubic));
@@ -320,19 +321,19 @@ const S4: React.FC<{t: number}> = ({t}) => {
           <Kicker text="Deux façons" color={K.orange2} />
         </Rise>
       </div>
-      <div style={{position: 'absolute', left: px, top: 1000, transform: `translate(-50%,-50%) perspective(1600px) rotateY(${spin}deg) rotateX(6deg) scale(${1 - outP * 0.3})`, filter: `blur(${blur}px)`, opacity: 1 - outP}}>
-        <Phone w={440}>
+      <div style={{position: 'absolute', left: px, top: 990, transform: `translate(-50%,-50%) perspective(1600px) rotateY(${spin}deg) scale(${1 - outP * 0.3})`, filter: `blur(${blur}px)`, opacity: 1 - outP}}>
+        <Phone w={470} screen916>
           <Sequence from={Math.round((T.two - 0.1) * FPS)} layout="none">
             <OffthreadVideo src={staticFile('app/confirm.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
           </Sequence>
         </Phone>
       </div>
       <div style={{opacity: 1 - outP}}>
-        <Bar t={t} at={T.two + 0.3} icon="user" title="وحدك من الآب" sub="Toi, depuis l’app" x={560} y={470} from={[600, 900]} />
+        <Bar t={t} at={T.two + 0.3} icon="user" title="وحدك من الآب" sub="Toi, depuis l’app" x={540} y={420} from={[540, 760]} />
         {t > T.two + 1.45 && (
-          <div style={{position: 'absolute', left: 540, top: 1010, transform: `translate(-50%,-50%) scale(${spr(t, T.two + 1.45, 12, 160)})`, width: 120, height: 120, borderRadius: 120, background: K.cream, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 30px rgba(0,0,0,0.35)', fontFamily: F.ar, fontWeight: 800, fontSize: 52, color: K.orange}}>ولا</div>
+          <div style={{position: 'absolute', left: 155, top: 990, transform: `translate(-50%,-50%) scale(${spr(t, T.two + 1.45, 12, 160)})`, width: 120, height: 120, borderRadius: 120, background: K.cream, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 30px rgba(0,0,0,0.35)', fontFamily: F.ar, fontWeight: 800, fontSize: 52, color: K.orange}}>ولا</div>
         )}
-        <Bar t={t} at={T.two + 1.65} icon="users" title="نكمّلو معاك احنا" sub="Avec l’équipe PayCoin" x={520} y={1540} from={[560, 1100]} />
+        <Bar t={t} at={T.two + 1.65} icon="users" title="نكمّلو معاك احنا" sub="Avec l’équipe PayCoin" x={540} y={1500} from={[540, 1200]} />
       </div>
     </AbsoluteFill>
   );
