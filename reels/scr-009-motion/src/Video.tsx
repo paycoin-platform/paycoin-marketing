@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile} from 'remotion';
 import {DURATION, F, FPS, clamp, lerp, ramp, useT} from './theme';
 import {Icon, IconName} from './Icons';
 import {Abs, Avatar, Bubble, Clock, Cursor, GLASS, GLOSS, GLOSS_DARK, K, Logo, Pill, RingButton, Ribbon, Sparkle, SparkleTravel, easeIO, spr} from './kit';
@@ -234,9 +234,9 @@ const SceneCD = () => {
 
 /* ============ E · 12.45–16.74: PayCoin, 3 sources → one list ============ */
 const SOURCES = [
-  {label: 'Converty', at: 14.16, x: 200},
-  {label: 'WooCommerce', at: 14.72, x: 540},
-  {label: 'Shopify', at: 15.18, x: 880},
+  {label: 'Converty', at: 14.16, x: 195, logo: 'brands/converty.svg', h: 92, text: false},
+  {label: 'WooCommerce', at: 14.72, x: 540, logo: 'brands/woocommerce.svg', h: 120, text: false},
+  {label: 'Shopify', at: 15.18, x: 885, logo: 'brands/shopify.svg', h: 74, text: true},
 ];
 const SceneEInner = () => {
   const t = useT();
@@ -264,24 +264,24 @@ const SceneEInner = () => {
         const sc = spr(t, s.at, 11, 170);
         const dr = ramp(t, s.at + 0.1, s.at + 0.55);
         const y0 = 860;
-        const y1 = 1180;
+        const y1 = 1075;
         return (
           <React.Fragment key={i}>
             <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-              <path d={`M ${s.x} ${y0 + 50} C ${s.x} ${y0 + 200}, 540 ${y1 - 120}, 540 ${y1}`} stroke={K.peach} strokeWidth={5} fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - dr} strokeLinecap="round" />
+              <path d={`M ${s.x} ${y0 + 85} C ${s.x} ${y0 + 170}, 540 ${y1 - 110}, 540 ${y1}`} stroke={K.peach} strokeWidth={5} fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - dr} strokeLinecap="round" />
             </svg>
             <Abs x={s.x} y={y0} style={{transform: `scale(${sc})`}}>
-              <div style={{background: GLASS, borderRadius: 50, padding: '18px 30px', display: 'flex', alignItems: 'center', gap: 14, boxShadow: '0 16px 36px rgba(0,0,0,0.35)'}}>
-                <div style={{width: 46, height: 46, borderRadius: 46, background: GLOSS_DARK, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Icon name="package" size={26} color="#fff" stroke={2.6} /></div>
-                <span style={{fontFamily: F.ui, fontWeight: 800, fontSize: 36, color: K.ink}}>{s.label}</span>
+              <div style={{width: 310, height: 160, background: '#fff', borderRadius: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, boxShadow: `0 18px 40px rgba(0,0,0,0.4), 0 0 0 4px rgba(255,201,160,0.55)`}}>
+                <Img src={staticFile(s.logo)} style={{height: s.h, maxWidth: 250, objectFit: 'contain'}} />
+                {s.text && <span style={{fontFamily: F.ui, fontWeight: 800, fontSize: 44, color: '#1B1B1B', letterSpacing: -1}}>{s.label}</span>}
               </div>
             </Abs>
           </React.Fragment>
         );
       })}
       {t > 15.6 && (
-        <Abs x={540} y={1470} style={{transform: `scale(${0.8 + 0.2 * card})`, opacity: Math.min(1, card * 1.5)}}>
-          <div style={{width: 760, height: 560, borderRadius: 44, padding: 12, background: GLOSS, boxShadow: `0 40px 90px rgba(0,0,0,0.5), 0 0 80px ${K.orange}66`}}>
+        <Abs x={540} y={1430} style={{transform: `scale(${0.8 + 0.2 * card})`, opacity: Math.min(1, card * 1.5)}}>
+          <div style={{width: 950, height: 700, borderRadius: 44, padding: 12, background: GLOSS, boxShadow: `0 40px 90px rgba(0,0,0,0.5), 0 0 80px ${K.orange}66`}}>
             <div style={{width: '100%', height: '100%', borderRadius: 34, overflow: 'hidden', background: '#fff'}}>
               <Sequence from={Math.round(15.6 * FPS)} layout="none">
                 <OffthreadVideo src={staticFile('app/orders.mp4')} muted style={{width: '100%', display: 'block', marginTop: -40}} />
@@ -302,7 +302,7 @@ const SceneE = () => {
   return (
     <AbsoluteFill>
       <SceneEInner />
-      {t > 16.25 && <div style={{position: 'absolute', left: 540 - burst * 1500, top: 1470 - burst * 1500, width: burst * 3000, height: burst * 3000, borderRadius: 3000, background: K.cream, border: `${30 * (1 - burst)}px solid #fff`, boxShadow: `0 0 60px #fff`}} />}
+      {t > 16.25 && <div style={{position: 'absolute', left: 540 - burst * 1500, top: 1430 - burst * 1500, width: burst * 3000, height: burst * 3000, borderRadius: 3000, background: K.cream, border: `${30 * (1 - burst)}px solid #fff`, boxShadow: `0 0 60px #fff`}} />}
     </AbsoluteFill>
   );
 };
