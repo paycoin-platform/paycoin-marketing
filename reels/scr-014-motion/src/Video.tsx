@@ -721,11 +721,12 @@ const CUES: Cue[] = [
   ['ding_attn', 27.8, 0.55],
 ];
 
+const SFX_GAIN = 0.6;
 const Sfx: React.FC = () => (
   <>
     {CUES.map(([n, at, v, dur], i) => (
       <Sequence key={i} from={Math.round(at * FPS)} durationInFrames={dur ? Math.round(dur * FPS) : undefined} layout="none">
-        <Audio src={staticFile(`sfx/${n}.wav`)} volume={v} />
+        <Audio src={staticFile(`sfx/${n}.wav`)} volume={v * SFX_GAIN} />
       </Sequence>
     ))}
   </>
@@ -743,7 +744,7 @@ export const Video: React.FC = () => {
       {dip > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(247,242,234,0) 30%, rgba(120,110,100,0.55) 100%)', opacity: dip}} />}
       <div style={{position: 'absolute', bottom: 70, width: 1080, textAlign: 'center', fontFamily: F.ui, fontWeight: 600, fontSize: 28, color: '#C3BCB0', letterSpacing: 1}}>app.paycoin.uno</div>
       <Audio src={staticFile('voice.wav')} />
-      <Audio src={staticFile('music.wav')} volume={(f) => interpolate(f / FPS, [0, 0.4, 25.5, 26, 28.2, 28.9], [0.22, 0.3, 0.3, 0.38, 0.38, 0], clamp)} />
+      <Audio src={staticFile('music.wav')} volume={(f) => interpolate(f / FPS, [0, 0.4, 25.5, 26, 28.2, 28.9], [0.19, 0.26, 0.26, 0.32, 0.32, 0], clamp)} />
       <Sfx />
     </AbsoluteFill>
   );

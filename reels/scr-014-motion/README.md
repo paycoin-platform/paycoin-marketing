@@ -1,6 +1,6 @@
 # SCR-014 · motion graphics (Remotion)
 
-Voice: `SCR-014-voice-over.wav`, the first 0.33 s of silence trimmed, then denoise, presence EQ, compression and −14 LUFS → `public/voice.wav` (28.26 s).
+Voice: `SCR-014-voice-over.wav`, the first 0.33 s of silence trimmed, then denoise, presence EQ, compression and stronger compression + −11 LUFS → `public/voice.wav` (28.26 s, voice pushed up at the user's request). SFX at 0.6 (`SFX_GAIN`).
 Style: InsiderForce pin 901986631649632953 (`references/motion/insiderforce-pin-901986631649632953/STYLE.md`), in PayCoin colours:
 - flat cream background;
 - word-by-word ink-in text;
