@@ -15,4 +15,4 @@ with one orange keyword pill (red for problems), number rolls, row cascades, che
 | 7 CTA | 29.95–34.2 | navy | PayCoin E-com, orange button types ECOMTIPS, Message card with badge |
 
 Drawn on top of the app: the 18 statut pills (the app menu has 12), the duplicate alert popup and badge, the refresh chip.
-Audio: voice −11.5 LUFS; music Mixkit #766 at −20.6 LUFS; SFX Mixkit ×0.6; final −11.3 LUFS, peak −1.1.
+Audio: voice −9.5 LUFS (boosted + extra compression); music Mixkit #766 at −20.6 LUFS; SFX Mixkit ×0.6; final −9.4 LUFS, peak −1.0.
