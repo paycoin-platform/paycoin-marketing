@@ -368,7 +368,7 @@ const S3: React.FC = () => {
       <Pop at={9.8} x={540} y={520}>
         <div style={{display: 'flex', alignItems: 'center', gap: 18, fontFamily: F.ui}}>
           <PayLogo size={72} />
-          <span style={{fontWeight: 800, fontSize: 46, color: '#fff'}}>PayCoin E-com</span>
+          <span style={{fontWeight: 800, fontSize: 46, color: '#fff', whiteSpace: 'nowrap'}}>PayCoin E-com</span>
         </div>
       </Pop>
       {/* real app list, big */}
@@ -608,11 +608,6 @@ const S6: React.FC = () => {
           {blech && <div style={{marginTop: 22, fontFamily: F.mono, fontSize: 32, color: '#8B93A7', opacity: pin(t, 27.0)}}>0 DT · 15 jours</div>}
         </div>
       </Pop>
-      {t >= 27.26 && (
-        <Abs x={540} y={1100} style={{transform: `scale(${spr(t, 27.26, 10, 220)})`}}>
-          <div style={{width: 110, height: 110, borderRadius: 60, background: NAVY, color: '#fff', fontFamily: F.ui, fontWeight: 800, fontSize: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: SHADOW_L, border: `5px solid ${CREAM}`}}>wala</div>
-        </Abs>
-      )}
       <Pop at={24.8} x={785} y={1100}>
         <div style={{...card, opacity: right ? 1 : 0.45, border: right ? `4px solid ${K.orange}` : '4px solid transparent'}}>
           {tag('OPTION 2')}
@@ -642,6 +637,11 @@ const S6: React.FC = () => {
           </div>
         </div>
       </Pop>
+      {t >= 27.26 && (
+        <Abs x={540} y={1100} style={{transform: `scale(${spr(t, 27.26, 10, 220)})`}}>
+          <div style={{width: 110, height: 110, borderRadius: 60, background: NAVY, color: '#fff', fontFamily: F.ui, fontWeight: 800, fontSize: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: SHADOW_L, border: `5px solid ${CREAM}`}}>wala</div>
+        </Abs>
+      )}
     </>
   );
 };
@@ -658,7 +658,7 @@ const S7: React.FC = () => {
       <Pop at={30.0} x={540} y={600}>
         <div style={{display: 'flex', alignItems: 'center', gap: 22, fontFamily: F.ui}}>
           <PayLogo size={120} />
-          <span style={{fontWeight: 800, fontSize: 60, color: '#fff'}}>PayCoin E-com</span>
+          <span style={{fontWeight: 800, fontSize: 60, color: '#fff', whiteSpace: 'nowrap'}}>PayCoin E-com</span>
         </div>
       </Pop>
       <Label y={800} at={30.0} dark>EKTEB FEL COMMENTAIRE</Label>
