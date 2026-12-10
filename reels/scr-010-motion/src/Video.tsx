@@ -255,7 +255,7 @@ const S1: React.FC = () => {
                     <span style={{width: 150, fontFamily: F.mono, fontSize: 30, fontWeight: 500, color: INK}}>{id}</span>
                     <span style={{flex: 1, fontWeight: 800, fontSize: 32, color: INK}}>{name}</span>
                     <span style={{width: 110}}>
-                      <Logo name={src} h={42} />
+                      <Logo name={src} h={src === 'woocommerce' ? 24 : 42} />
                     </span>
                     <span style={{width: 200, display: 'flex', justifyContent: 'flex-end'}}>
                       <span style={{background: bg, color: c, fontWeight: 800, fontSize: 24, borderRadius: 20, padding: '6px 16px', whiteSpace: 'nowrap'}}>● {st}</span>
