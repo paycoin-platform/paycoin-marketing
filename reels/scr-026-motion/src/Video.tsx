@@ -177,54 +177,146 @@ const Door: React.FC<{open: number; children?: React.ReactNode}> = ({open, child
   </div>
 );
 
-/* ================= S1 · hook (navy) 0–5.57 : door, livreur with TWO parcels ================= */
+/* ================= S1 · hook (navy) 0–5.57 ================= */
+/* 0–2.2 : the order ticket (1 commande) — stamp, glitch-duplicate, zoom-through into the door scene */
+const Ticket: React.FC<{id: string; ghost?: boolean}> = ({id, ghost}) => {
+  const t = useT();
+  const row = (at: number): React.CSSProperties => ({opacity: ghost ? 1 : pin(t, at), transform: `translateX(${ghost ? 0 : (1 - ramp(t, at, at + 0.18)) * -30}px)`});
+  return (
+    <div style={{width: 700, fontFamily: F.ui, filter: 'drop-shadow(0 40px 60px rgba(0,0,0,0.5))'}}>
+      <div style={{background: K.orange, borderRadius: '34px 34px 0 0', padding: '30px 40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#fff'}}>
+        <span style={{fontWeight: 800, fontSize: 46}}>Commande</span>
+        <span style={{fontFamily: F.mono, fontSize: 44}}>{id}</span>
+      </div>
+      <div style={{background: '#fff', padding: '34px 40px 50px', display: 'flex', flexDirection: 'column', gap: 26, position: 'relative'}}>
+        <div style={{...row(0.28), display: 'flex', alignItems: 'center', gap: 22}}>
+          <div style={{width: 96, height: 96, borderRadius: 24, background: '#FFF1E6', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+            <Colis w={64} />
+          </div>
+          <div style={{flex: 1}}>
+            <div style={{fontWeight: 800, fontSize: 40, color: INK}}>Montre</div>
+            <div style={{fontWeight: 600, fontSize: 28, color: '#8B93A7'}}>Ines Gharbi · 2100100742</div>
+          </div>
+        </div>
+        <div style={{...row(0.58), height: 3, background: 'repeating-linear-gradient(90deg,#DDD8CF 0 14px,transparent 14px 26px)'}} />
+        <div style={{...row(0.58), display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 36, color: INK}}>
+          <span>Quantité</span>
+          <span style={{fontFamily: F.mono}}>x1</span>
+        </div>
+        <div style={{...row(0.98), display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 36, color: INK}}>
+          <span>Paiement</span>
+          <span style={{background: '#FFF1E6', color: K.orange, borderRadius: 12, padding: '2px 16px', fontWeight: 800}}>COD</span>
+        </div>
+      </div>
+      {/* zigzag tear */}
+      <svg width={700} height={30} viewBox="0 0 700 30" style={{display: 'block', marginTop: -1}}>
+        <path d={'M0 0 ' + Array.from({length: 20}).map((_, i) => `L${i * 35 + 17.5} 26 L${(i + 1) * 35} 0`).join(' ') + ' Z'} fill="#fff" />
+      </svg>
+    </div>
+  );
+};
+
+const HookTicket: React.FC = () => {
+  const t = useT();
+  const enter = spr(t, 0.0, 13, 150);
+  const zoom = ramp(t, 1.98, 2.22, 'in');
+  const glitch = t >= 1.72 && t < 2.0;
+  const gx = glitch ? (Math.floor(t * 60) % 3 - 1) * 14 : 0;
+  const stampP = spr(t, 1.3, 9, 260);
+  const ghostP = ramp(t, 1.72, 1.95, 'out');
+  const sh = shake(t, 1.3, 1.5, 10) + shake(t, 1.72, 1.98, 7);
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: 1 - ramp(t, 2.08, 2.22), transform: `scale(${1 + zoom * 2.2})`, transformOrigin: '540px 1150px'}}>
+      {/* radial burst behind */}
+      <div style={{position: 'absolute', left: 540 - 600, top: 1150 - 600, width: 1200, height: 1200, borderRadius: 600, background: 'radial-gradient(circle, rgba(255,94,0,0.28) 0%, rgba(255,94,0,0) 62%)', transform: `scale(${0.4 + 0.6 * enter})`}} />
+      {[0, 1].map((k) => {
+        const r = ramp(t, 0.05 + k * 0.12, 0.7 + k * 0.12);
+        return <div key={k} style={{position: 'absolute', left: 540 - 450, top: 1150 - 450, width: 900, height: 900, borderRadius: 450, border: `6px solid ${K.orange}`, opacity: (1 - r) * 0.6, transform: `scale(${0.5 + r * 0.8})`}} />;
+      })}
+      {/* ghost duplicate that slides out from behind on "chbih" */}
+      {t >= 1.72 && (
+        <Abs x={540 + ghostP * 150} y={1150 + ghostP * 70} style={{transform: `rotate(${4 + ghostP * 6}deg)`, opacity: 0.9}}>
+          <div style={{filter: 'saturate(0.85)'}}>
+            <Ticket id="#3112" ghost />
+          </div>
+        </Abs>
+      )}
+      <Abs x={540 + sh + gx} y={1150 + (1 - enter) * 900} style={{transform: `perspective(1600px) rotateX(${(1 - enter) * 35}deg) rotate(${-4 + (1 - enter) * -10}deg)`}}>
+        <div style={{position: 'relative'}}>
+          {glitch && (
+            <>
+              <div style={{position: 'absolute', inset: 0, transform: 'translateX(-12px)', mixBlendMode: 'screen', opacity: 0.7, filter: 'hue-rotate(160deg)'}}>
+                <Ticket id="#3102" ghost />
+              </div>
+              <div style={{position: 'absolute', inset: 0, transform: 'translateX(12px)', mixBlendMode: 'screen', opacity: 0.5, filter: 'hue-rotate(-40deg)'}}>
+                <Ticket id="#3102" ghost />
+              </div>
+            </>
+          )}
+          <Ticket id="#3102" />
+          {/* stamp "1 commande" lands on "wahda" */}
+          {t >= 1.3 && (
+            <div style={{position: 'absolute', right: -60, top: 120, width: 230, height: 230, borderRadius: 120, border: `10px solid ${K.orange}`, background: 'rgba(255,255,255,0.92)', color: K.orange, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: F.ui, fontWeight: 800, transform: `rotate(14deg) scale(${2.2 - 1.2 * stampP})`, opacity: Math.min(1, stampP * 1.5), boxShadow: '0 16px 40px rgba(255,94,0,0.35)'}}>
+              <span style={{fontSize: 110, lineHeight: 1}}>1</span>
+              <span style={{fontSize: 30, letterSpacing: 3}}>SEULE</span>
+            </div>
+          )}
+        </div>
+      </Abs>
+      {/* glitch scan bars */}
+      {glitch &&
+        [0, 1, 2].map((k) => (
+          <div key={k} style={{position: 'absolute', left: 0, width: 1080, top: 700 + ((Math.floor(t * 30) * (k + 3) * 97) % 900), height: 18 + k * 10, background: k === 1 ? 'rgba(229,72,77,0.55)' : 'rgba(255,255,255,0.25)'}} />
+        ))}
+    </div>
+  );
+};
+
+/* 2.1–5.57 : door, livreur with TWO parcels */
 const S1: React.FC = () => {
   const t = useT();
-  const open = ramp(t, 0.25, 0.7, 'out');
+  const open = ramp(t, 2.2, 2.6, 'out');
   const lift = (i: number) => spr(t, 2.82 + i * 0.12, 10, 200);
+  const inP = ramp(t, 2.05, 2.3, 'out');
   return (
     <>
       <Label y={470} at={0.05} dark>TALABT MRIYOUL WAHED... ZOUZ COLIS?!</Label>
-      <Pop at={0.0} x={330} y={1120}>
-        <Door open={open}>
-          {/* client in the doorway */}
-          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', justifyContent: 'center', opacity: ramp(t, 0.5, 0.8)}}>
-            <Person s={300} c="#2B3557" />
-          </div>
-        </Door>
-      </Pop>
-      {/* confused client */}
-      {t >= 1.72 && (
-        <Abs x={330} y={675} style={{transform: `scale(${spr(t, 1.72, 9, 230)}) rotate(${Math.sin(t * 6) * 6}deg)`}}>
-          <div style={{fontFamily: F.ui, fontWeight: 800, fontSize: 130, color: K.orange, textShadow: '0 8px 24px rgba(0,0,0,0.5)'}}>?!</div>
-        </Abs>
-      )}
-      {/* order bubble: 1 commande */}
-      {t >= 0.98 && (
-        <Abs x={330} y={560} style={{transform: `scale(${spr(t, 0.98, 10, 220)})`}}>
-          <div style={{background: '#fff', borderRadius: 24, padding: '12px 24px', fontFamily: F.ui, fontWeight: 800, fontSize: 36, color: INK, boxShadow: SHADOW_D, display: 'flex', alignItems: 'center', gap: 12, whiteSpace: 'nowrap'}}>
-            <span style={{background: K.orange, color: '#fff', borderRadius: 12, padding: '2px 14px'}}>1</span> commande
-          </div>
-        </Abs>
-      )}
-      {/* livreur holding two identical COD parcels */}
-      <Pop at={0.4} x={800} y={1140} dy={60}>
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
-          <div style={{width: 170, height: 170, borderRadius: 90, background: NCARD, border: `5px solid ${K.orange}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: SHADOW_D}}>
-            <Person s={110} c="#fff" />
-          </div>
-          <div style={{fontFamily: F.ui, fontWeight: 800, fontSize: 34, color: '#fff', marginBottom: 14}}>Livreur</div>
-          {[0, 1].map((i) => (
-            <div key={i} style={{transform: `translateY(${(1 - lift(i)) * 30}px) scale(${0.9 + 0.1 * lift(i)}) rotate(${i ? 3 : -3}deg)`, marginTop: i ? -30 : 0, opacity: t < 2.82 && i === 1 ? 0 : 1}}>
-              <Colis w={260} label={i ? 'COD #3112' : 'COD #3102'} />
+      {t < 2.22 && <HookTicket />}
+      {t >= 2.05 && (
+        <div style={{position: 'absolute', inset: 0, opacity: inP, transform: `scale(${0.8 + 0.2 * inP})`, transformOrigin: '540px 1150px'}}>
+          <Abs x={330} y={1120}>
+            <Door open={open}>
+              <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', justifyContent: 'center', opacity: ramp(t, 2.35, 2.6)}}>
+                <Person s={300} c="#2B3557" />
+              </div>
+            </Door>
+          </Abs>
+          {/* confused client */}
+          {t >= 2.6 && (
+            <Abs x={330} y={675} style={{transform: `scale(${spr(t, 2.6, 9, 230)}) rotate(${Math.sin(t * 6) * 6}deg)`}}>
+              <div style={{fontFamily: F.ui, fontWeight: 800, fontSize: 130, color: K.orange, textShadow: '0 8px 24px rgba(0,0,0,0.5)'}}>?!</div>
+            </Abs>
+          )}
+          {/* livreur holding two identical COD parcels */}
+          <Abs x={800 + (1 - ramp(t, 2.2, 2.55, 'out')) * 400} y={1140}>
+            <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
+              <div style={{width: 170, height: 170, borderRadius: 90, background: NCARD, border: `5px solid ${K.orange}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: SHADOW_D}}>
+                <Person s={110} c="#fff" />
+              </div>
+              <div style={{fontFamily: F.ui, fontWeight: 800, fontSize: 34, color: '#fff', marginBottom: 14}}>Livreur</div>
+              {[0, 1].map((i) => (
+                <div key={i} style={{transform: `translateY(${(1 - lift(i)) * 30}px) scale(${0.9 + 0.1 * lift(i)}) rotate(${i ? 3 : -3}deg)`, marginTop: i ? -30 : 0, opacity: t < 2.82 && i === 1 ? 0 : 1}}>
+                  <Colis w={260} label={i ? 'COD #3112' : 'COD #3102'} />
+                </div>
+              ))}
             </div>
-          ))}
+          </Abs>
+          {t >= 2.82 && (
+            <Abs x={960} y={1260} style={{transform: `scale(${spr(t, 2.95, 9, 240)}) rotate(10deg)`}}>
+              <div style={{background: K.red, color: '#fff', fontFamily: F.ui, fontWeight: 800, fontSize: 54, borderRadius: 18, padding: '6px 22px', boxShadow: `0 12px 30px ${K.red}66`}}>x2</div>
+            </Abs>
+          )}
         </div>
-      </Pop>
-      {t >= 2.82 && (
-        <Abs x={960} y={1260} style={{transform: `scale(${spr(t, 2.95, 9, 240)}) rotate(10deg)`}}>
-          <div style={{background: K.red, color: '#fff', fontFamily: F.ui, fontWeight: 800, fontSize: 54, borderRadius: 18, padding: '6px 22px', boxShadow: `0 12px 30px ${K.red}66`}}>x2</div>
-        </Abs>
       )}
       {/* "hedha lklem li 9alou lclient mte3na" : quote card */}
       {t >= 3.82 && (
@@ -652,9 +744,16 @@ const S7: React.FC = () => {
 type Cue = [string, number, number, number?];
 const CUES: Cue[] = [
   // S1 doorbell + record scratch
-  ['doorbell', 0.0, 0.5, 1.6],
-  ['woosh_quick', 0.3, 0.35, 0.6],
-  ['bubble_pop', 0.98, 0.5],
+  ['woosh_air_deep', 0.0, 0.6, 0.8],
+  ['pop_alert', 0.12, 0.5],
+  ['plastic_click', 0.28, 0.5],
+  ['plastic_click', 0.58, 0.5],
+  ['plastic_click', 0.98, 0.5],
+  ['stamp_wood', 1.3, 0.8],
+  ['buzz_short', 1.72, 0.45, 0.3],
+  ['tick_fast', 1.75, 0.4, 0.25],
+  ['woosh_quick', 2.0, 0.6, 0.6],
+  ['doorbell', 2.15, 0.45, 1.3],
   ['record_stop', 2.75, 0.65, 1.0],
   ['pop_alert', 2.95, 0.5],
   ['bubble_pop', 3.82, 0.45],

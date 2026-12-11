@@ -8,7 +8,7 @@ Remotion 4, 1080x1920, 30 fps. Voice: SCR-026 voice-over, processed to ≈ −9.
 
 | # | Old time (s) | Scene |
 |---|---|---|
-| S1 | 0–5.57 | Hook (navy): door, client, livreur with 2 identical COD parcels #3102 / #3112, x2. Doorbell + record stop. |
+| S1 | 0–5.57 | Hook (navy): 0–2.2 s order ticket #3102 (stamp "1 SEULE" on "wahda", glitch + ghost copy #3112 on "chbih", zoom-through); then the door, client, livreur with 2 identical COD parcels #3102 / #3112, x2. Doorbell + record stop. |
 | S2 | 5.57–10.39 | Store → same client, 2 parcels leave, the 2nd one comes back with a red X; livraison + retour men jibek. Error buzz. |
 | S3 | 10.39–13.84 | Messy Excel, phone ringing; the 2 identical rows (Ines Gharbi 2100100742) are flagged too late. |
 | S4 | 13.84–16.98 | Whip-pan into the real PRD-01 Orders list recording (`public/app/list.mp4`). Whoosh. |
