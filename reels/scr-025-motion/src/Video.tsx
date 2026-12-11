@@ -48,7 +48,8 @@ const PHRASES: Phrase[] = [
   {at: 14.25, end: 15.62, w: [['Ama ba3d', 14.25], ['el confirmation,', 14.96, 'pill']]},
   {at: 15.64, end: 17.95, w: [['chkoun', 15.64], ['ytaba3', 16.62], ['el colis?', 16.88, 'pill']]},
   {at: 17.97, end: 19.48, w: [['PayCoin E-com', 17.97, 'pill'], ['tetlhalek', 18.86]]},
-  {at: 19.5, end: 22.85, w: [['bel', 19.5], ['confirmation,', 19.6, 'pill'], ['el packaging,', 20.32, 'pill'], ['w ttaba3', 21.2], ['kol colis.', 21.96, 'pill']]},
+  {at: 19.5, end: 21.18, w: [['bel', 19.5], ['confirmation,', 19.6, 'pill'], ['el packaging,', 20.32, 'pill']]},
+  {at: 21.2, end: 22.85, w: [['w ttaba3', 21.2], ['kol colis.', 21.96, 'pill']]},
   {at: 22.92, end: 25.3, w: [['W zid', 22.92], ['tnasse9', 23.56, 'pill'], ['bin el livreur', 23.9], ['w el client,', 24.56]]},
   {at: 25.34, end: 27.6, w: [['hakka', 25.34], ['ton9os', 25.98], ['nesbet el retour.', 26.44, 'pill']]},
   {at: 27.86, end: 29.5, w: [['Save', 27.86, 'pill'], ['el video,', 28.26], ['w taba3na', 28.76, 'pill']]},
@@ -424,7 +425,7 @@ const S4: React.FC = () => {
 const STEPS = [19.5, 20.32, 21.2];
 const CardShell: React.FC<{title: string; sub: string; btn: number; children: React.ReactNode}> = ({title, sub, btn, children}) => (
   <div style={{width: 640, height: 1060, borderRadius: 46, background: '#fff', boxShadow: SHADOW_L, overflow: 'hidden', position: 'relative', fontFamily: F.ui}}>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 700}}>{children}</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 700, overflow: 'hidden'}}>{children}</div>
     <div style={{position: 'absolute', left: 40, right: 40, top: 740}}>
       <div style={{fontWeight: 800, fontSize: 56, color: INK, letterSpacing: -1}}>{title}</div>
       <div style={{fontWeight: 600, fontSize: 30, color: '#8B93A7', marginTop: 10}}>{sub}</div>
@@ -458,7 +459,7 @@ const S5: React.FC = () => {
       sub: "L'équipe t3ayet w tconfirmi",
       body: (
         <div style={{position: 'absolute', inset: 0, background: '#FFF4EC'}}>
-          <Img src={staticFile('app/sheet.png')} style={{position: 'absolute', width: 640 * 1.45, left: -640 * 0.45 * 0.5 - 70, top: -1150 * 0.86, transform: 'scale(1)'}} />
+          <Img src={staticFile('app/sheet.png')} style={{position: 'absolute', width: 640, left: 0, top: -1080 * (640 / 1080)}} />
           {t >= 19.6 && (
             <Abs x={520} y={590} style={{transform: `scale(${spr(t, 19.6, 9, 240)})`}}>
               <Check s={110} />
@@ -484,7 +485,7 @@ const S5: React.FC = () => {
       sub: 'Kol colis win wsel',
       body: (
         <div style={{position: 'absolute', inset: 0, background: '#FFF4EC'}}>
-          <Img src={staticFile('app/list.png')} style={{position: 'absolute', width: 640 * 1.3, left: -95, top: -150}} />
+          <Img src={staticFile('app/list.png')} style={{position: 'absolute', width: 640, left: 0, top: -230 * (640 / 1080)}} />
           <div style={{position: 'absolute', right: 26, top: 26, background: '#fff', borderRadius: 60, padding: 8, boxShadow: SHADOW_L}}>
             <Radar s={110} t={t} />
           </div>
@@ -494,7 +495,7 @@ const S5: React.FC = () => {
   ];
   return (
     <>
-      <Pop at={17.97} x={540} y={470}>
+      <Pop at={17.97} x={540} y={540}>
         <div style={{display: 'flex', alignItems: 'center', gap: 18, fontFamily: F.ui}}>
           <PayLogo size={70} />
           <span style={{fontWeight: 800, fontSize: 46, color: INK, whiteSpace: 'nowrap'}}>PayCoin E-com</span>
