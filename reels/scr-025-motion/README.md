@@ -16,4 +16,4 @@ button press black → orange, 3D tilt swipe, staggered cards) in Body 2 and the
 | 7 CTA | 27.6–31.3 | cream | PayCoin E-com card, Save (bookmark) and Follow @PayCoin (bell) with ribbon + button press |
 
 App frames: `sheet.png`, `list.png` (GV-PRD-01). Audio: voice −9.5 LUFS; music Mixkit #765 at −20 LUFS (drops on the
-record stop 14.1–17.9); SFX ×0.6, new Mixkit: 704 record stop, 194 door slam, 2726 scooter decelerating; final −9.6 LUFS, peak −1.0.
+record stop 14.1–17.9); SFX ×0.6, new Mixkit: 704 record stop, 194 door slam, 2726 scooter decelerating; final −9.5 LUFS. Voice silences shortened to 0.22–0.35 s (src/timemap.ts): 31.3 s → 28.1 s, motion keeps its old timings through toOld().
