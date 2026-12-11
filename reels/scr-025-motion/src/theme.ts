@@ -1,3 +1,4 @@
+import {toNew, toOld} from './timemap';
 import {Easing, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
 import fontList from './fontlist.json';
 
@@ -41,7 +42,9 @@ export const K = {
 };
 export const SHADOW = '0 26px 60px rgba(11,20,48,0.16), 0 6px 16px rgba(11,20,48,0.08)';
 
-export const useT = () => useCurrentFrame() / FPS;
+export const useT = () => toOld(useCurrentFrame() / FPS);
+/** length of the cut video (silences removed) */
+export const DURATION_NEW = toNew(DURATION);
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const OUT = Easing.bezier(0.16, 1, 0.3, 1);
 const INOUT = Easing.bezier(0.65, 0, 0.35, 1);

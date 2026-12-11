@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile} from 'remotion';
 import {Abs, IcAlert, IcPhone, PayLogo} from './kit';
 import {DURATION, F, FPS, K, clamp, lerp, mix, ramp, spr, useT} from './theme';
+import {toNew, toOld} from './timemap';
 
 /*
  * SCR-025 · "Colis m3alle9" — base style: references/motion/digital-templates-pin-1125548131922616118
@@ -698,7 +699,7 @@ const SFX_GAIN = 0.6;
 const Sfx: React.FC = () => (
   <>
     {CUES.map(([n, at, v, dur], i) => (
-      <Sequence key={i} from={Math.round(at * FPS)} durationInFrames={dur ? Math.round(dur * FPS) : undefined} layout="none">
+      <Sequence key={i} from={Math.round(toNew(at) * FPS)} durationInFrames={dur ? Math.round(dur * FPS) : undefined} layout="none">
         <Audio src={staticFile(`sfx/${n}.wav`)} volume={v * SFX_GAIN} />
       </Sequence>
     ))}
@@ -720,7 +721,7 @@ export const Video: React.FC = () => {
       <Scene />
       <Caption dark={dark} />
       <Audio src={staticFile('voice.wav')} />
-      <Audio src={staticFile('music.wav')} volume={(f) => interpolate(f / FPS, [0, 0.4, 14.1, 14.35, 17.8, 18.1, 29.9, DURATION], [0.22, 0.26, 0.26, 0.04, 0.04, 0.28, 0.28, 0], clamp)} />
+      <Audio src={staticFile('music.wav')} volume={(f) => interpolate(toOld(f / FPS), [0, 0.4, 14.1, 14.35, 17.8, 18.1, 29.9, DURATION], [0.22, 0.26, 0.26, 0.04, 0.04, 0.28, 0.28, 0], clamp)} />
       <Sfx />
     </AbsoluteFill>
   );
