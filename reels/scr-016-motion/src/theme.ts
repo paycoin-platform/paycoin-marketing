@@ -1,9 +1,11 @@
 import {Easing, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
 import fontList from './fontlist.json';
+import {REMOVED, toOld} from './timemap';
 
 export const FPS = 30;
 // SCR-016 voice = 30.58 s + tail on the CTA
-export const DURATION = 31.3;
+export const DURATION = 31.0; // old (voice) time
+export const DURATION_NEW = DURATION - REMOVED;
 
 if (typeof document !== 'undefined') {
   const h = delayRender('fonts');
@@ -16,7 +18,7 @@ if (typeof document !== 'undefined') {
   ).then(() => continueRender(h));
 }
 
-export const F = {ui: "'Plus Jakarta Sans', sans-serif", serif: "'Serif It', Georgia, serif", mono: "'DM Mono', monospace"};
+export const F = {it: "'PJ Italic', 'Plus Jakarta Sans', sans-serif", ui: "'Plus Jakarta Sans', sans-serif", serif: "'Serif It', Georgia, serif", mono: "'DM Mono', monospace"};
 
 /* 'envelope board' paper recipe in PayCoin colours */
 export const K = {
@@ -41,7 +43,8 @@ export const K = {
 };
 export const SHADOW = '0 26px 60px rgba(11,20,48,0.16), 0 6px 16px rgba(11,20,48,0.08)';
 
-export const useT = () => useCurrentFrame() / FPS;
+/** old (original voice) time of the current frame */
+export const useT = () => toOld(useCurrentFrame() / FPS);
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const OUT = Easing.bezier(0.16, 1, 0.3, 1);
 const INOUT = Easing.bezier(0.65, 0, 0.35, 1);
