@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#050507;font-family:'Plus Jakarta Sans',sans-serif;color:#F5F1EA;position:relative}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.3px,transparent 1.6px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 55%,#000 40%,transparent 100%)}
+#glow{position:absolute;left:90px;top:640px;width:900px;height:760px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,142,43,.17),rgba(255,142,43,0) 62%)}
+.tag{position:absolute;left:60px;top:58px;font-family:'JetBrains Mono';font-weight:500;font-size:21px;letter-spacing:3px;color:#8E93A6}
+.tag b{color:#FF6A00}
+.row{position:absolute;left:60px;right:60px;display:flex;gap:22px;align-items:flex-start}
+.lb{flex:none;margin-top:8px;padding:8px 14px;border-radius:10px;font-family:'JetBrains Mono';font-weight:700;font-size:20px;letter-spacing:2px}
+.myth{top:122px}
+.myth .lb{color:#F43F5E;border:1.5px solid rgba(244,63,94,.6);background:rgba(244,63,94,.08)}
+.myth .tx{font-family:'Russo One';font-size:40px;line-height:1.2;color:#9095A8;text-decoration:line-through;text-decoration-color:rgba(244,63,94,.55);text-decoration-thickness:2px}
+.fact{top:212px}
+.fact .lb{color:#FF6A00;border:1.5px solid rgba(255,106,0,.7);background:rgba(255,106,0,.1)}
+.fact .tx{font-family:'Russo One';font-size:56px;line-height:1.12;color:#F5F1EA}
+.fact .tx .o{color:#FF6A00;text-shadow:0 0 30px rgba(255,106,0,.45)}
+.sub{position:absolute;left:60px;right:60px;top:452px;font-weight:600;font-size:28px;line-height:1.42;color:#FFB170}
+.sub b{color:#F5F1EA;font-weight:800}
+/* panel */
+.panel{position:absolute;left:60px;right:60px;top:640px;height:560px;border-radius:32px;background:rgba(14,15,22,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.ph{position:absolute;left:30px;right:30px;top:22px;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-weight:500;font-size:17px;letter-spacing:2.5px;color:#8E93A6}
+.ph b{color:#FF6A00}
+.ig{position:absolute;left:30px;top:70px;width:392px;height:462px;border-radius:22px;background:#111219;border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.ig .hd{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.av{width:40px;height:40px;border-radius:40px;padding:2px;background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF)}
+.av div{width:100%;height:100%;border-radius:40px;background:#111219;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#FFB170}
+.ig .nm{font-weight:700;font-size:18px}.ig .mt{font-size:14px;color:#8E93A6}
+.ig .pic{width:392px;height:260px;object-fit:cover;display:block}
+.ig .ac{display:flex;gap:16px;padding:12px 16px 4px;align-items:center}
+.ig .lk{font-size:15px;color:#C9CCD6;padding:0 16px}
+.green{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:rgba(16,185,129,.12);border:1.5px solid #10B981;font-family:'JetBrains Mono';font-weight:700;font-size:20px;letter-spacing:1.5px;color:#7EF0C6}
+.gd{width:10px;height:10px;border-radius:10px;background:#10B981;box-shadow:0 0 10px #10B981}
+.ad{position:absolute;right:30px;top:118px;width:392px;border-radius:22px;background:#111219;border:1.5px solid rgba(255,106,0,.6);box-shadow:0 0 40px rgba(255,106,0,.22);padding:20px 22px}
+.ad .hd{display:flex;align-items:center;justify-content:space-between}
+.ad .t{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:30px;background:rgba(16,185,129,.12);border:1.5px solid #10B981;font-family:'JetBrains Mono';font-weight:700;font-size:16px;letter-spacing:1.5px;color:#7EF0C6}
+.ad .k{margin-top:18px;font-family:'JetBrains Mono';font-weight:500;font-size:15px;letter-spacing:2px;color:#8E93A6}
+.ad .v{margin-top:6px;font-weight:700;font-size:20px;color:#F5F1EA}
+.mini{margin-top:16px;display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#0A0B10;border:1px solid rgba(255,255,255,.08)}
+.mini img{width:70px;height:70px;border-radius:10px;object-fit:cover}
+.mini .x{font-size:15px;color:#C9CCD6;line-height:1.35}
+.btn{margin-top:18px;text-align:center;padding:13px;border-radius:12px;background:rgba(255,106,0,.14);border:1px solid rgba(255,106,0,.45);font-weight:800;font-size:19px;color:#FFB170}
+#wire{position:absolute;left:0;top:0}
+#logo{position:absolute;right:56px;bottom:36px;width:84px;height:84px;border-radius:20px;box-shadow:0 0 0 1px rgba(255,106,0,.35),0 10px 30px rgba(0,0,0,.6)}
+</style></head><body>
+<div id="glow"></div><div id="dots"></div>
+<div class="tag"><b>✦</b> MYTH VS FACT // ADS &amp; PROFIT</div>
+<div class="row myth"><div class="lb">MYTH</div><div class="tx">El pub lezmha créatif jdid mel 7it.</div></div>
+<div class="row fact"><div class="lb">FACT</div><div class="tx">A7sen post 3al paget<br>dakhalk l commandet,<br><span class="o" style="white-space:nowrap">houwa l ad mte3ek.</span></div></div>
+<div class="sub"><b>Orbot el page m3a PayCoin:</b> chouf anahou el contenu li jablek chari 7a9i9i fel CRM, w rodou sponsorisé direct manghir ma tdhaya3 flousek.</div>
+<div class="panel">
+  <div class="ph"><span>01 ⋄ POST ORGANIQUE</span><span><b>↗</b> 02 ⋄ META ADS</span></div>
+  <div class="ig">
+    <div class="hd"><div class="av"><div>T</div></div><div><div class="nm">ta.boutique.tn</div><div class="mt">Post organique</div></div></div>
+    <img class="pic" src="post.jpg">
+    <div class="ac">
+      <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="#F43F5E"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#C9CCD6" stroke-width="2"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 11.5 L21 3 L14 21 L11 13 Z" fill="none" stroke="#C9CCD6" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="green"><span class="gd"></span>DELIVERED: 28</div>
+  </div>
+  <div class="ad">
+    <div class="hd"><div class="t"><img src="meta_color.svg" style="height:30px">Meta Ads</div><span class="live"><span class="gd"></span>LIVE</span></div>
+    <div class="k">AD SET ⋄ SOURCE</div>
+    <div class="v">Nafs el post, sponsorisé</div>
+    <div class="mini"><img src="post.jpg"><div class="x">ta.boutique.tn<br><span style="color:#8E93A6">Sponsorisé</span></div></div>
+    <div class="btn">Commander</div>
+  </div>
+</div>
+<svg id="wire" width="1080" height="1350">
+  <defs><filter id="g"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <path d="M482 1040 C 530 1040, 520 900, 578 900" stroke="#FF6A00" stroke-width="7" fill="none" filter="url(#g)" opacity=".8"/>
+  <path d="M482 1040 C 530 1040, 520 900, 578 900" stroke="#FFB170" stroke-width="3" fill="none"/>
+  <circle cx="482" cy="1040" r="7" fill="#FF6A00"/><circle cx="578" cy="900" r="7" fill="#FF6A00"/>
+</svg>
+<img id="logo" src="logo.png">
+</body></html>
