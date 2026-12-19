@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#050507;font-family:'Plus Jakarta Sans',sans-serif;color:#F5F1EA;position:relative}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 62%,#000 30%,transparent 100%)}
+#gl{position:absolute;left:-220px;top:520px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(244,63,94,.10),transparent 62%)}
+#gr{position:absolute;right:-220px;top:500px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,0,.16),transparent 62%)}
+.tag{position:absolute;left:60px;top:58px;font-family:'JetBrains Mono';font-weight:500;font-size:21px;letter-spacing:3px;color:#8E93A6}
+.tag b{color:#FF6A00}
+#logo{position:absolute;right:56px;top:44px;width:76px;height:76px;border-radius:18px;box-shadow:0 0 0 1px rgba(255,106,0,.35),0 10px 30px rgba(0,0,0,.6)}
+h1{position:absolute;left:58px;right:60px;top:150px;font-family:'Russo One';font-weight:400;font-size:84px;line-height:1.08}
+h1 .r{color:#F43F5E;text-shadow:0 0 26px rgba(244,63,94,.4)}
+h1 .o{color:#FF6A00;text-shadow:0 0 34px rgba(255,106,0,.55)}
+.sub{position:absolute;left:60px;right:60px;top:362px;font-weight:600;font-size:32px;line-height:1.38;color:#C9CCD6}
+.sub b{color:#FFB170;font-weight:800}
+.split{position:absolute;left:44px;right:44px;top:520px;bottom:56px;display:flex;gap:56px}
+.div{position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:linear-gradient(#FF6A00 0,#FF6A00 70%,rgba(255,106,0,0));box-shadow:0 0 18px 2px rgba(255,106,0,.7)}
+.vs{position:absolute;left:50%;top:330px;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:#050507;border:2px solid #FF6A00;box-shadow:0 0 24px rgba(255,106,0,.6);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-weight:700;font-size:20px;color:#FFB170;z-index:2}
+.c{flex:1;border-radius:30px;background:#0E0F16;position:relative;padding:30px 28px;overflow:hidden}
+#L{border:1.5px solid rgba(244,63,94,.55);box-shadow:0 0 50px rgba(244,63,94,.15)}
+#R{border:1.5px solid rgba(255,106,0,.6);box-shadow:0 0 56px rgba(255,106,0,.22)}
+.k{font-family:'JetBrains Mono';font-weight:500;font-size:17px;letter-spacing:2.5px;color:#8E93A6}
+.ti{margin-top:14px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:28px}
+.bd{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 16px;border-radius:12px;font-family:'JetBrains Mono';font-weight:700;font-size:19px;letter-spacing:1.5px}
+.dot{width:10px;height:10px;border-radius:10px;flex:none}
+.box{margin-top:26px;border-radius:20px;padding:22px 22px;background:#14151E;border:1px solid rgba(255,255,255,.06)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.lbl{font-family:'JetBrains Mono';font-size:15px;letter-spacing:2px;color:#6F7487}
+.val{font-weight:800;font-size:24px;margin-top:6px}
+.card{display:flex;align-items:center;gap:14px;margin-top:8px}
+.cc{width:62px;height:42px;border-radius:8px;background:linear-gradient(135deg,#2A2C3A,#1A1B25);border:1px solid rgba(255,255,255,.12);position:relative}
+.cc:after{content:"";position:absolute;left:9px;top:12px;width:14px;height:11px;border-radius:3px;background:#8E93A6;opacity:.6}
+.tog{width:76px;height:42px;border-radius:42px;position:relative;flex:none}
+.tog i{position:absolute;top:5px;width:32px;height:32px;border-radius:50%}
+.bal{font-family:'Russo One';font-size:76px;line-height:1;color:#FF6A00;text-shadow:0 0 30px rgba(255,106,0,.5);margin-top:12px}
+.bal small{font-size:34px;color:#FFB170;margin-left:6px}
+.btn{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;height:64px;border-radius:16px;border:1.5px solid rgba(255,106,0,.7);color:#FFB170;font-weight:800;font-size:22px}
+.foot{position:absolute;left:28px;right:28px;bottom:28px;padding:16px 18px;border-radius:16px}
+.foot .t{font-weight:800;font-size:20px}.foot .m{font-size:15px;margin-top:3px}
+</style></head><body>
+<div id="gl"></div><div id="gr"></div><div id="dots"></div>
+<div class="tag"><b>✦</b> META ADS ⋄ PAIEMENT</div>
+<img id="logo" src="logo.png">
+<h1><span class="r">Carte refusée...</span><br>wala <span class="o">PC fel wallet?</span></h1>
+<div class="sub">Matwa99afch a7sen campagne: tcharji <b>bel dinar</b>,<br>sponsoring yemchi <b>en dollar</b>.</div>
+
+<div class="split">
+  <div class="div"></div><div class="vs">VS</div>
+  <div class="c" id="L">
+    <div class="k">01 ⋄ CARTE BANCAIRE</div>
+    <div class="ti"><img src="meta_color.svg" style="height:28px">Meta Ads</div>
+    <div class="bd" style="color:#FFB3BF;background:rgba(244,63,94,.12);border:1.5px solid #F43F5E"><span class="dot" style="background:#F43F5E;box-shadow:0 0 10px #F43F5E"></span>PAIEMENT ÉCHOUÉ</div>
+    <div class="box">
+      <div class="lbl">MOYEN DE PAIEMENT</div>
+      <div class="card"><div class="cc"></div><div><div class="val" style="margin:0;font-size:22px">•••• 4821</div><div style="font-size:15px;color:#F43F5E;font-weight:700;margin-top:2px">Refusée</div></div></div>
+    </div>
+    <div class="box" style="opacity:.7">
+      <div class="row"><div><div class="lbl">CAMPAGNE</div><div class="val" style="color:#9FA3B5">Promo week-end</div></div>
+      <div class="tog" style="background:#2A2C3A"><i style="left:5px;background:#6F7487"></i></div></div>
+      <div style="margin-top:12px;font-family:'JetBrains Mono';font-size:15px;letter-spacing:1.5px;color:#F43F5E">● EN PAUSE</div>
+    </div>
+    <div class="box" style="opacity:.7"><div class="row"><div><div class="lbl">DÉPENSE DU JOUR</div><div class="val" style="color:#9FA3B5">0,00 $</div></div><div style="font-family:'JetBrains Mono';font-size:16px;color:#F43F5E;letter-spacing:1.5px">↘ STOP</div></div></div>
+    <div class="foot" style="background:rgba(244,63,94,.1);border:1.5px solid rgba(244,63,94,.6);display:flex;gap:14px;align-items:center">
+      <svg width="38" height="38" viewBox="0 0 24 24" style="flex:none"><path d="M12 3L2 20h20L12 3z" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#F43F5E"/></svg>
+      <div><div class="t" style="color:#FFD0D8">Diffusion arrêtée</div><div class="m" style="color:#C99AA4">Mettez à jour votre carte</div></div>
+    </div>
+  </div>
+  <div class="c" id="R">
+    <div class="k">02 ⋄ WALLET PAYCOIN</div>
+    <div class="ti"><img src="logo.png" style="height:30px;border-radius:7px">PayCoin</div>
+    <div class="bd" style="color:#7EF0C6;background:rgba(16,185,129,.12);border:1.5px solid #10B981"><span class="dot" style="background:#10B981;box-shadow:0 0 10px #10B981"></span>ACTIVE</div>
+    <div class="box">
+      <div class="lbl">SOLDE WALLET</div>
+      <div class="bal">1 250<small>PC</small></div>
+      <div class="btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#FF8E2B" stroke-width="2.6" stroke-linecap="round"/></svg>Recharger en TND</div>
+    </div>
+    <div class="box">
+      <div class="row"><div><div class="lbl">CAMPAGNE</div><div class="val">Promo week-end</div></div>
+      <div class="tog" style="background:#10B981;box-shadow:0 0 14px rgba(16,185,129,.5)"><i style="right:5px;background:#fff"></i></div></div>
+      <div style="margin-top:12px;font-family:'JetBrains Mono';font-size:15px;letter-spacing:1.5px;color:#10B981">● EN DIFFUSION</div>
+    </div>
+    <div class="foot" style="background:rgba(255,106,0,.07);border:1.5px solid rgba(255,106,0,.45)">
+      <div class="t" style="color:#FFB170;font-family:'JetBrains Mono';font-size:17px;letter-spacing:1.5px;display:flex;align-items:center;gap:10px"><span class="dot" style="background:#10B981;box-shadow:0 0 10px #10B981"></span>SPONSORING PAYÉ EN USD</div><div class="m" style="color:#C9CCD6;font-size:16px">TND → PC → USD · automatique</div>
+    </div>
+  </div>
+</div>
+</body></html>
