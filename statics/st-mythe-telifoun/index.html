@@ -1,27 +1,86 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1350px;overflow:hidden;background:#050507;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;position:relative}
-#bg{position:absolute;inset:0;background:url(bg.png) center/cover}
-#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.5px);background-size:30px 30px;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 62%)}
-.wrap{position:absolute;left:40px;right:40px;top:310px;text-align:center}
-.badge{display:inline-flex;align-items:center;gap:12px;padding:11px 22px;border-radius:40px;border:1.5px solid rgba(255,177,112,.4);background:rgba(14,15,22,.7);font-family:'JetBrains Mono';font-weight:700;font-size:21px;letter-spacing:3px;color:#FFB170}
+body{width:1080px;height:1350px;overflow:hidden;background:#050507;font-family:'Plus Jakarta Sans',sans-serif;color:#F5F1EA;position:relative}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.5px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,#000 40%,transparent 100%)}
+#glow{position:absolute;left:140px;top:560px;width:800px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,106,0,.16),rgba(255,106,0,0) 62%)}
+.badge{position:absolute;left:60px;top:56px;display:inline-flex;align-items:center;gap:12px;font-family:'JetBrains Mono';font-weight:700;font-size:21px;letter-spacing:3px;color:#FFB170}
 .badge b{color:#FF6A00}
-.q{position:relative;margin-top:44px;font-family:'Russo One';font-size:58px;line-height:1.2;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}
-.qm{color:#FF6A00;font-size:96px;line-height:0;position:relative;top:16px;text-shadow:0 0 30px rgba(255,106,0,.55)}
-.f{margin:40px 40px 0;font-weight:600;font-size:31px;line-height:1.45;color:#FFB170}
-.f b{font-family:'JetBrains Mono';font-weight:700;font-size:26px;letter-spacing:3px;color:#F5F1EA;margin-right:8px}
-.pill{position:absolute;left:50%;top:812px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:18px 28px;border-radius:18px;background:rgba(14,15,22,.92);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(16,185,129,.15);font-family:'JetBrains Mono';font-weight:700;font-size:21px;letter-spacing:2px;color:#E8F7F0;white-space:nowrap}
-.gd{width:12px;height:12px;border-radius:12px;background:#10B981;box-shadow:0 0 12px #10B981,0 0 0 5px rgba(16,185,129,.18)}
-.pill .s{color:#5C6175}
-#logo{position:absolute;right:56px;bottom:48px;width:86px;height:86px;border-radius:20px;box-shadow:0 0 0 1px rgba(255,106,0,.35),0 10px 30px rgba(0,0,0,.6)}
+/* myth */
+.myth{position:absolute;left:60px;right:60px;top:118px;padding:30px 34px;border-radius:24px;background:rgba(14,15,22,.6);border:1px dashed rgba(244,63,94,.45)}
+.myth .q{font-family:'Russo One';font-size:44px;line-height:1.3;color:#9FA3B5;text-decoration:line-through;text-decoration-color:rgba(244,63,94,.8);text-decoration-thickness:3px}
+.myth .q span{color:#8E5A64}
+.myth svg{position:absolute;left:0;top:0}
+.stamp{position:absolute;right:40px;top:50%;margin-top:-28px;transform:rotate(-6deg);padding:8px 20px;border:3px solid #F43F5E;border-radius:10px;background:#050507;font-family:'JetBrains Mono';font-weight:700;font-size:26px;letter-spacing:4px;color:#F43F5E;box-shadow:0 0 24px rgba(244,63,94,.35)}
+/* reality */
+.lab{position:absolute;left:60px;top:340px;font-family:'JetBrains Mono';font-weight:700;font-size:21px;letter-spacing:3px;color:#10B981;display:flex;align-items:center;gap:10px}
+.gd{width:11px;height:11px;border-radius:11px;background:#10B981;box-shadow:0 0 10px #10B981}
+h1{position:absolute;left:58px;right:60px;top:378px;font-family:'Russo One';font-weight:400;font-size:62px;line-height:1.12;color:#fff}
+h1 .o{color:#FF6A00;text-shadow:0 0 30px rgba(255,106,0,.5)}
+.panel{position:absolute;left:44px;right:44px;top:560px;height:500px;border-radius:30px;background:rgba(14,15,22,.92);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.pk{position:absolute;left:30px;top:24px;font-family:'JetBrains Mono';font-weight:500;font-size:16px;letter-spacing:2.5px;color:#8E93A6}
+.node{position:absolute;top:66px;width:270px;height:150px;border-radius:20px;background:#111219;border:1px solid rgba(255,255,255,.1);padding:18px 20px}
+.node .k{font-family:'JetBrains Mono';font-weight:500;font-size:15px;letter-spacing:2px;color:#8E93A6}
+.node .t{margin-top:10px;font-weight:800;font-size:25px;line-height:1.2}
+.node .ic{position:absolute;right:18px;top:16px}
+.ok{position:absolute;left:20px;bottom:16px;display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-weight:700;font-size:15px;letter-spacing:1.5px;color:#7EF0C6}
+.mid{border:1.5px solid rgba(255,106,0,.7)!important;box-shadow:0 0 34px rgba(255,106,0,.25)}
+.sep{position:absolute;left:30px;right:30px;top:252px;border-top:1px dashed rgba(255,255,255,.1)}
+.you{position:absolute;left:30px;top:276px;font-family:'JetBrains Mono';font-weight:500;font-size:16px;letter-spacing:2.5px;color:#8E93A6}
+.tel{position:absolute;left:30px;top:316px;width:300px;height:156px;border-radius:20px;background:#0B0C11;border:1px solid rgba(255,255,255,.07);padding:18px 20px;opacity:.75}
+.tel .t{font-weight:800;font-size:25px;color:#8E93A6;margin-top:12px}
+.tel .m{font-family:'JetBrains Mono';font-size:16px;color:#5C6175;letter-spacing:1.5px;margin-top:6px}
+.ads{position:absolute;right:30px;top:316px;width:612px;height:156px;border-radius:20px;background:#111219;border:1.5px solid rgba(255,106,0,.55);padding:18px 22px;box-shadow:0 0 34px rgba(255,106,0,.18)}
+.ads .hd{display:flex;align-items:center;justify-content:space-between}
+.ads .tt{display:flex;align-items:center;gap:12px;font-weight:800;font-size:25px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:30px;background:rgba(16,185,129,.12);border:1.5px solid #10B981;font-family:'JetBrains Mono';font-weight:700;font-size:15px;letter-spacing:1.5px;color:#7EF0C6}
+.sub{position:absolute;left:60px;right:190px;top:1112px;font-weight:700;font-size:40px;line-height:1.35;color:#FFB170}
+.sub b{color:#fff}
+#logo{position:absolute;right:56px;bottom:52px;width:86px;height:86px;border-radius:20px;box-shadow:0 0 0 1px rgba(255,106,0,.35),0 10px 30px rgba(0,0,0,.6)}
 </style></head><body>
-<div id="bg"></div><div id="dots"></div>
-<div class="wrap">
-  <div class="badge"><b>✦</b> 01 · MYTHE VS RÉALITÉ</div>
-  <div class="q"><span class="qm">«</span><span style="white-space:nowrap">Ken ma nkalemch kol client</span><br>b yedi, ma nethannach.<span class="qm">»</span></div>
-  <div class="f"><b>MYTHE.</b> El confirmation tetkhedem fi blastlek: wa9tek lezmou yemchi lel ads, mouch fel telifoun.</div>
+<div id="glow"></div><div id="dots"></div>
+<div class="badge"><b>✦</b> 01 · MYTHE VS RÉALITÉ</div>
+<div class="myth">
+  <div class="q"><span>«</span>Ken ma nkalemch kol client<br>b yedi, ma nethannach.<span>»</span></div>
+  
+  <div class="stamp">✕ MYTHE.</div>
 </div>
-<div class="pill"><span class="gd"></span>CONFIRMATION DÉLÉGUÉE <span class="s">·</span> FLUX EN COURS</div>
+<div class="lab"><span class="gd"></span>RÉALITÉ</div>
+<h1>El confirmation tetkhedem<br><span class="o">fi blastlek:</span></h1>
+<div class="panel">
+  <div class="pk">01 ⋄ KOL COMMANDE</div>
+  <div class="node" style="left:30px">
+    <div class="k">COMMANDE</div><div class="t">Commande<br>jdida</div>
+    <svg class="ic" width="34" height="34" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" fill="none" stroke="#FFB170" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 7.5 12 12l9-4.5M12 12v9" stroke="#FFB170" stroke-width="1.6" fill="none"/></svg>
+  </div>
+  <div class="node mid" style="left:351px">
+    <div class="k">PAYCOIN E-COM</div><div class="t">Confirmation</div>
+    <svg class="ic" width="34" height="34" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="#FF6A00" stroke-width="2" fill="none"/><rect x="2.5" y="13" width="5" height="7" rx="2" fill="#FF6A00"/><rect x="16.5" y="13" width="5" height="7" rx="2" fill="#FF6A00"/></svg>
+    <div class="ok"><span class="gd"></span>CONFIRMÉE</div>
+  </div>
+  <div class="node" style="right:30px">
+    <div class="k">LIVRAISON</div><div class="t">Colis<br>prêt</div>
+    <svg class="ic" width="36" height="36" viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z" fill="none" stroke="#FFB170" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="1.8" fill="#FFB170"/><circle cx="16.5" cy="17.5" r="1.8" fill="#FFB170"/></svg>
+  </div>
+  <svg style="position:absolute;left:0;top:0" width="992" height="500">
+    <path d="M300 141 H351" stroke="#FF6A00" stroke-width="3"/><path d="M621 141 H692" stroke="#FF6A00" stroke-width="3"/>
+    <path d="M343 134 l8 7 -8 7M684 134 l8 7 -8 7" stroke="#FF6A00" stroke-width="3" fill="none"/>
+  </svg>
+  <div class="sep"></div>
+  <div class="you">02 ⋄ W ENTI ?</div>
+  <div class="tel">
+    <svg width="34" height="34" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z" fill="#5C6175"/><path d="M3 3l18 18" stroke="#8E93A6" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="t">Telifoun</div><div class="m">0 APPEL ⋄ SILENCE</div>
+  </div>
+  <div class="ads">
+    <div class="hd"><div class="tt"><img src="meta_color.svg" style="height:28px">Meta Ads</div><span class="live"><span class="gd"></span>LIVE</span></div>
+    <svg width="566" height="76" style="margin-top:12px">
+      <defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A00" stop-opacity=".3"/><stop offset="1" stop-color="#FF6A00" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 66 C60 60 90 58 140 50 S230 44 280 34 S380 30 430 20 S520 8 566 4 L566 76 L0 76Z" fill="url(#f)"/>
+      <path d="M0 66 C60 60 90 58 140 50 S230 44 280 34 S380 30 430 20 S520 8 566 4" stroke="#FF6A00" stroke-width="4" fill="none"/>
+    </svg>
+  </div>
+</div>
+<div class="sub">wa9tek lezmou yemchi <b>lel ads</b>,<br>mouch fel telifoun.</div>
 <img id="logo" src="logo.png">
 </body></html>

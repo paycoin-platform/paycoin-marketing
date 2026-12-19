@@ -1,11 +1,13 @@
-# Static · «Ken ma nkalemch kol client b yedi, ma nethannach.» (1080×1350, 4:5)
+# Static 6 — Mythe vs Réalité (telifoun)
 
-- `ST - mythe telifoun.jpg`: the post to publish (`post.png` is the lossless version).
-- `index.html`: the layout, which Playwright screenshots at 1080×1350.
-- Background: `bg.png` is a dark cockpit with a central orange glow, a grid, and a glass panel in the lower third. Made on Higgsfield, with no text in the prompt.
-- Text sits in the middle over the picture:
-  - badge "✦ 01 · MYTHE VS RÉALITÉ" in mono, soft peach;
-  - quote in Russo One, white, with orange « »;
-  - "MYTHE." + the body in soft peach.
-- The status card sits on the panel: "CONFIRMATION DÉLÉGUÉE · FLUX EN COURS" with a green `#10B981` dot.
-- Logo bottom right. Brand chart: `PayCoin_Ops.pdf`.
+1080×1350 · charte PayCoin_Ops (orange #FF6A00, Russo One / Plus Jakarta Sans / JetBrains Mono).
+
+**Idée (v2, plus claire), lecture en 3 temps :**
+1. **MYTHE** — la citation « Ken ma nkalemch kol client b yedi, ma nethannach. » grisée, barrée en rose + tampon "✕ MYTHE.".
+2. **RÉALITÉ** — "El confirmation tetkhedem fi blastlek:" + flux `Commande jdida → Confirmation (PayCoin E-com · CONFIRMÉE) → Colis prêt`.
+3. **02 ⋄ W ENTI ?** — Telifoun "0 APPEL ⋄ SILENCE" (éteint) vs Meta Ads LIVE (courbe qui monte) → "wa9tek lezmou yemchi lel ads, mouch fel telifoun."
+
+Pas d'image IA dans cette version (l'ancien `bg.png` est supprimé).
+
+Fichiers : `index.html` (source), `post.png`, `ST - mythe telifoun.jpg` (export), `meta_color.svg`, `logo.png`, `fonts/`.
+Rendu : `node shot.js $PWD/index.html $PWD/post.png` (Playwright 1080×1350, DPR 1).
