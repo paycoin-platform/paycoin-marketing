@@ -26,7 +26,7 @@ D=[
   '<span class="n">8</span> سوايع في التيليفون…<br><span class="o">وقتاش تبيع؟</span>','PayCoin E-com تكونفيرمي وتحضّر الـ Colis، وإنت ركّز على الـ Pub.'),
  ('colis-re9ed','COD ALERT','','left:60px;top:560px','r','!','<span class="n">4</span> أيّام بلا حركة','Colis في الـ Dépôt',
   'Colis راقد <span class="n">4</span> أيّام<br>في الـ Dépôt…<br><span class="o">وإنت ما تعرفش.</span>','كي يشكي الـ Client، يكون الـ Retour تسجّل.'),
- ('myth-fact','ADS & PROFIT','','left:60px;top:300px','g','✓','<span class="n">28</span> Commande Livrée','من Post واحد',
+ ('myth-fact','ADS & PROFIT','','left:60px;top:300px','g','✓','<bdi dir="ltr"><span class="n">28</span> Commande Livrée</bdi>','من Post واحد',
   'ما تلوّجش على<br>Créa جديدة.<br><span class="o">أحسن Post عندك<br>هو الـ Ad.</span>','شوف شنوّة جابلك بيع حقيقي، وعمللو Sponsoring.'),
  ('02h00','META ADS','','right:60px;top:520px','r','❚❚','الـ Campagne وقفت','<span class="n">02:14</span> · الكارطة ما تعدّاتش',
   'إنت راقد…<br><span class="o">والـ Pub وقفت <span class="n">02:00</span>.</span>','شارجي بالدينار، والـ Sponsoring ما يقصّش.'),
