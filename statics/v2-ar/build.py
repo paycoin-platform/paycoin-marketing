@@ -20,20 +20,20 @@ h1 .o{color:#FF6A00;text-shadow:0 0 40px rgba(255,106,0,.5)}
 .n{font-family:'JetBrains Mono';font-weight:700}
 .chip small{display:block;font-size:22px;font-weight:600;color:#9FA3B5;margin-top:2px}'''
 D=[
- ('40-appels','40 APPELS','object-position','right:60px;top:200px','r','✆','<span class="n">40</span> أبال فايت','كليان يستنّاو التأكيد',
-  '<span class="n">40</span> كليان طلبوك…<br><span class="o">وإنت ما لحقتش.</span>','الكونفيرماسيون موش خدمتك. خلّيها علينا.'),
+ ('40-appels','40 APPELS','','right:60px;top:200px','r','✆','<span class="n">40</span> Appel فايت','Client يستنّاو الـ Confirmation',
+  '<span class="n">40</span> Client طلبوك…<br><span class="o">وإنت ما لحقتش.</span>','الـ Confirmation موش خدمتك. خلّيها علينا.'),
  ('8-sweya3','8 SWEYA3','','left:60px;top:220px','r','⏱','<span class="n">08:00</span> في التيليفون','نهار كامل يمشي',
-  '<span class="n">8</span> سوايع في التيليفون…<br><span class="o">وقتاش تبيع؟</span>','PayCoin E-com تكونفيرمي وتحضّر الكولي، وإنت ركّز على البوب.'),
- ('colis-re9ed','COD ALERT','','left:60px;top:560px','r','!','<span class="n">4</span> أيّام بلا حركة','كولي في الدّيبو',
-  'كولي راقد <span class="n">4</span> أيّام<br>في الدّيبو…<br><span class="o">وإنت ما تعرفش.</span>','كي يشكي الكليان، يكون الروتور تسجّل.'),
- ('myth-fact','ADS & PROFIT','','left:60px;top:300px','g','✓','<span class="n">28</span> كوموند تسلّمت','من بوست واحد',
-  'ما تلوّجش على<br>كريا جديدة.<br><span class="o">أحسن بوست عندك<br>هو الإعلان.</span>','شوف شنوّة جابلك بيع حقيقي، وسبونسوريه طول.'),
- ('02h00','META ADS','','right:60px;top:520px','r','❚❚','الحملة وقفت','<span class="n">02:14</span> · الكارطة ما تعدّاتش',
-  'إنت راقد…<br><span class="o">والبوب وقفت <span class="n">02:00</span>.</span>','شارجي بالدينار، والسبونسورينغ يكمّل اللّيل كامل.'),
- ('mythe-telifoun','MYTHE','','left:60px;top:200px','g','✓','كوموند تكونفيرمات','من غير ما تهزّ التيليفون',
-  'موش لازم تكلّم<br>كل كليان بيدك.<br><span class="o">خلّي وقتك للأدز.</span>','الكونفيرماسيون تتخدم في بلاصتك.'),
- ('carte-refusee','PAIEMENT','','left:60px;top:560px','r','✕','الخلاص ترفض','Meta Ads · الحملة وقفت',
-  'الكارطة ترفضت…<br><span class="o">والحملة وقفت.</span>','شارجي بالدينار، والسبونسورينغ يتخلّص بالدولار.'),
+  '<span class="n">8</span> سوايع في التيليفون…<br><span class="o">وقتاش تبيع؟</span>','PayCoin E-com تكونفيرمي وتحضّر الـ Colis، وإنت ركّز على الـ Pub.'),
+ ('colis-re9ed','COD ALERT','','left:60px;top:560px','r','!','<span class="n">4</span> أيّام بلا حركة','Colis في الـ Dépôt',
+  'Colis راقد <span class="n">4</span> أيّام<br>في الـ Dépôt…<br><span class="o">وإنت ما تعرفش.</span>','كي يشكي الـ Client، يكون الـ Retour تسجّل.'),
+ ('myth-fact','ADS & PROFIT','','left:60px;top:300px','g','✓','<span class="n">28</span> Commande تسلّمت','من Post واحد',
+  'ما تلوّجش على<br>Créa جديدة.<br><span class="o">أحسن Post عندك<br>هو الـ Ad.</span>','شوف شنوّة جابلك بيع حقيقي، وعمللو Sponsoring.'),
+ ('02h00','META ADS','','right:60px;top:520px','r','❚❚','الـ Campagne وقفت','<span class="n">02:14</span> · الكارطة ما تعدّاتش',
+  'إنت راقد…<br><span class="o">والـ Pub وقفت <span class="n">02:00</span>.</span>','شارجي بالدينار، والـ Sponsoring ما يقصّش.'),
+ ('mythe-telifoun','MYTHE','','left:60px;top:200px','g','✓','Commande تكونفيرمات','من غير ما تهزّ التيليفون',
+  'موش لازم تكلّم<br>كل Client بيدك.<br><span class="o">خلّي وقتك للـ Meta Ads.</span>','الـ Confirmation تتخدم في بلاصتك.'),
+ ('carte-refusee','PAIEMENT','','left:60px;top:560px','r','✕','الخلاص ترفض','Meta Ads · الـ Campagne وقفت',
+  'الكارطة ترفضت…<br><span class="o">والـ Campagne وقفت.</span>','شارجي بالدينار، والـ Sponsoring ما يقصّش.'),
 ]
 for k,(slug,tag,_,pos,cl,ic,c1,c2,h,s) in enumerate(D,1):
     html=f'''<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
